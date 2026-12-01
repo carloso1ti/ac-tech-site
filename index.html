@@ -1,211 +1,317 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AC TECH | Soluções em TI</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="AC TECH - Manutenção de computadores, suporte técnico e redes residenciais em Natal/RN.">
+
+  <meta name="theme-color" content="#0b1425">
+
+  <title>AC TECH | Redes, Manutenção e Tecnologia</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <a href="https://wa.me/5584994192821?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20AC%20TECH."
-        class="whatsapp-flutuante" target="_blank" rel="noopener noreferrer"
-        aria-label="Solicitar orçamento pelo WhatsApp">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="">
+<header class="header">
+  <div class="container nav-container">
+
+    <a href="#inicio" class="logo">
+      <span class="logo-icon">AC</span>
+      <span>
+        <strong>AC TECH</strong>
+        <small>Redes • Manutenção • Tecnologia</small>
+      </span>
     </a>
 
+    <nav class="menu">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#solicitar">Solicitar atendimento</a>
+    </nav>
 
-    <header class="cabecalho">
-        <div class="marca">
-            <div class="logo-ac">
-                <span>AC</span>
-            </div>
+    <a class="btn-nav"
+       href="https://wa.me/5584994192821"
+       target="_blank"
+       rel="noopener noreferrer">
+      WhatsApp
+    </a>
 
-            <div>
-                <h1>AC TECH</h1>
-                <p>Redes • Manutenção • Tecnologia</p>
-            </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="container hero-content">
+
+    <div class="hero-text">
+      <span class="tag">ATENDIMENTO RESIDENCIAL</span>
+
+      <h1>
+        Tecnologia e soluções
+        <span>para sua casa.</span>
+      </h1>
+
+      <p>
+        Manutenção de computadores, suporte técnico
+        e instalação de redes. Solicite seu atendimento
+        com a AC TECH.
+      </p>
+
+      <a href="#solicitar" class="btn-primary">
+        Solicitar um serviço
+      </a>
+
+      <div class="hero-info">
+        <span>✓ Atendimento mediante agendamento</span>
+        <span>✓ Orçamento antes da execução</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-symbol">AC</div>
+      <h2>AC TECH</h2>
+      <p>Redes • Manutenção • Tecnologia</p>
+      <div class="card-line"></div>
+      <span>Soluções em informática residencial</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="services section" id="servicos">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="tag">O QUE FAZEMOS</span>
+      <h2>Nossos serviços</h2>
+      <p>Escolha a solução que você precisa.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card">
+        <div class="service-icon">01</div>
+        <h3>Manutenção</h3>
+        <p>
+          Diagnóstico, limpeza preventiva,
+          montagem e manutenção de computadores
+          e notebooks.
+        </p>
+        <a href="#solicitar" data-service="Manutenção de computador">
+          Solicitar serviço →
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">02</div>
+        <h3>Redes</h3>
+        <p>
+          Instalação de cabeamento, pontos de rede,
+          conectores RJ45 e organização de infraestrutura.
+        </p>
+        <a href="#solicitar" data-service="Instalação de rede">
+          Solicitar serviço →
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">03</div>
+        <h3>Suporte técnico</h3>
+        <p>
+          Configuração de computadores,
+          periféricos e resolução de problemas
+          técnicos.
+        </p>
+        <a href="#solicitar" data-service="Suporte técnico">
+          Solicitar serviço →
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">04</div>
+        <h3>Wi-Fi e instalações</h3>
+        <p>
+          Configuração de roteadores, switches,
+          repetidores e access points.
+        </p>
+        <a href="#solicitar" data-service="Configuração de Wi-Fi">
+          Solicitar serviço →
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="about section" id="sobre">
+  <div class="container about-content">
+
+    <div>
+      <span class="tag">SOBRE A EMPRESA</span>
+      <h2>Conheça a AC TECH</h2>
+
+      <p>
+        A AC TECH trabalha com serviços de informática,
+        manutenção de computadores e soluções em redes.
+      </p>
+
+      <p>
+        Nosso objetivo é entender a necessidade de cada
+        cliente, apresentar um orçamento e executar
+        o serviço após a aprovação.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <span>AC</span>
+      <h3>AC TECH</h3>
+      <p>Redes • Manutenção • Tecnologia</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="request section" id="solicitar">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="tag">ATENDIMENTO ONLINE</span>
+      <h2>Solicite seu serviço</h2>
+      <p>
+        Preencha o formulário. Sua solicitação
+        será preparada para envio pelo WhatsApp.
+      </p>
+    </div>
+
+    <form id="formSolicitacao" class="request-form">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="nome">Nome completo *</label>
+          <input
+            type="text"
+            id="nome"
+            placeholder="Digite seu nome"
+            required
+            maxlength="100">
         </div>
 
-        <nav class="menu">
-            <a href="#inicio">Início</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#contato">Contato</a>
-        </nav>
-    </header>
+        <div class="field">
+          <label for="telefone">Seu WhatsApp *</label>
+          <input
+            type="tel"
+            id="telefone"
+            placeholder="(84) 99999-9999"
+            required>
+        </div>
 
+        <div class="field">
+          <label for="bairro">Bairro *</label>
+          <input
+            type="text"
+            id="bairro"
+            placeholder="Seu bairro"
+            required
+            maxlength="80">
+        </div>
 
-    <main>
-        <section class="inicio" id="inicio">
+        <div class="field">
+          <label for="servico">Tipo de serviço *</label>
+          <select id="servico" required>
+            <option value="">Selecione uma opção</option>
+            <option>Manutenção de computador</option>
+            <option>Manutenção de notebook</option>
+            <option>Limpeza preventiva</option>
+            <option>Formatação e configuração</option>
+            <option>Montagem de computador</option>
+            <option>Upgrade de SSD ou memória RAM</option>
+            <option>Instalação de rede</option>
+            <option>Crimpagem de cabo RJ45</option>
+            <option>Configuração de Wi-Fi</option>
+            <option>Configuração de roteador</option>
+            <option>Instalação de access point</option>
+            <option>Suporte técnico</option>
+            <option>Outro serviço</option>
+          </select>
+        </div>
 
-            <h2>Tecnologia para você e sua empresa</h2>
-            <p>
-                Manutenção de computadores,
-                suporte técnico e soluções em redes.
-            </p>
+        <div class="field full">
+          <label for="equipamento">Equipamento</label>
+          <select id="equipamento">
+            <option>Computador desktop</option>
+            <option>Notebook</option>
+            <option>Roteador</option>
+            <option>Switch</option>
+            <option>Access point</option>
+            <option>Outro</option>
+          </select>
+        </div>
 
+        <div class="field full">
+          <label for="descricao">Descreva o que você precisa *</label>
+          <textarea
+            id="descricao"
+            rows="5"
+            placeholder="Explique o problema ou o serviço que deseja contratar..."
+            required
+            maxlength="1000"></textarea>
+        </div>
 
-            <button id="botaoContato">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt=""
-                    class="icone-whatsapp">
-                Solicitar orçamento pelo WhatsApp
-            </button>
+      </div>
 
+      <p class="form-note">
+        * Campos obrigatórios.
+        O envio não representa confirmação de agendamento
+        ou aprovação de orçamento.
+      </p>
 
+      <button type="submit" class="btn-primary btn-submit">
+        Enviar solicitação pelo WhatsApp
+      </button>
 
-            <section class="servicos" id="servicos">
-                <div class="titulo-secao">
-                    <span class="etiqueta">O QUE FAZEMOS</span>
-                    <h2>Nossos serviços</h2>
-                    <p>Soluções em tecnologia para você e sua empresa.</p>
-                </div>
+    </form>
+  </div>
+</section>
 
-                <div class="grade-servicos">
+<section class="contact section">
+  <div class="container contact-content">
+    <h2>Precisa de atendimento?</h2>
+    <p>Entre em contato com a AC TECH.</p>
 
-                    <article class="cartao-servico">
-                        <div class="icone-servico">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <rect x="3" y="4" width="18" height="13" rx="2" />
-                                <path d="M8 21h8M12 17v4M8 9h8M8 13h5" />
-                            </svg>
-                        </div>
-                        <h3>Manutenção de computadores</h3>
-                        <p>
-                            Diagnóstico de defeitos, limpeza, higienização
-                            e substituição de componentes em computadores
-                            e notebooks.
-                        </p>
-                        <a href="#contato" class="link-servico">
-                            Solicitar orçamento →
-                        </a>
-                    </article>
+    <a href="https://wa.me/5584994192821"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn-primary">
+      Falar pelo WhatsApp
+    </a>
+  </div>
+</section>
 
-                    <article class="cartao-servico">
-                        <div class="icone-servico">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <rect x="8" y="8" width="8" height="8" rx="2" />
-                                <path d="M12 8V3M12 21v-5M8 12H3M21 12h-5M5 5l4 4M19 5l-4 4M5 19l4-4M19 19l-4-4" />
-                            </svg>
-                        </div>
-                        <h3>Redes de computadores</h3>
-                        <p>
-                            Instalação e organização de redes cabeadas,
-                            conexões RJ45 e configuração de redes Wi-Fi.
-                        </p>
-                        <a href="#contato" class="link-servico">
-                            Solicitar orçamento →
-                        </a>
-                    </article>
+</main>
 
-                    <article class="cartao-servico">
-                        <div class="icone-servico">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" />
-                                <path d="M8.5 12l2.3 2.3 4.7-5" />
-                            </svg>
-                        </div>
-                        <h3>Suporte técnico</h3>
-                        <p>
-                            Orientação técnica e assistência para
-                            solucionar problemas de informática.
-                        </p>
-                        <a href="#contato" class="link-servico">
-                            Solicitar orçamento →
-                        </a>
-                    </article>
+<footer class="footer">
+  <div class="container">
+    <strong>AC TECH</strong>
+    <p>Redes • Manutenção • Tecnologia</p>
+    <p>© <span id="ano"></span> AC TECH. Todos os direitos reservados.</p>
+  </div>
+</footer>
 
-                </div>
-            </section>
+<a class="whatsapp-float"
+   href="https://wa.me/5584994192821"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Falar com a AC TECH pelo WhatsApp">
+  WhatsApp
+</a>
 
-            <section class="sobre" id="sobre">
-                <div class="sobre-conteudo">
-                    <span class="etiqueta">QUEM SOMOS</span>
-
-                    <h2>Tecnologia e suporte para o seu dia a dia</h2>
-
-                    <p>
-                        A AC TECH oferece serviços de manutenção de
-                        computadores, notebooks e soluções em redes,
-                        buscando atender às necessidades de clientes
-                        residenciais e empresas.
-                    </p>
-
-                    <p>
-                        Nosso objetivo é ajudar você a manter seus
-                        equipamentos e conexões funcionando corretamente,
-                        com atendimento claro e soluções adequadas
-                        para cada necessidade.
-                    </p>
-
-                    <a href="#contato" class="botao-sobre">
-                        Fale com a AC TECH
-                    </a>
-                </div>
-
-                <div class="sobre-destaque">
-                    <div class="sobre-simbolo">AC</div>
-                    <h3>AC TECH</h3>
-                    <p>Redes • Manutenção • Tecnologia</p>
-                </div>
-            </section>
-
-            <section class="contato" id="contato">
-                <div class="titulo-secao">
-                    <span class="etiqueta">FALE CONOSCO</span>
-                    <h2>Solicite seu orçamento</h2>
-                    <p>
-                        Conte o que você precisa. Entre em contato
-                        com a AC TECH pelo WhatsApp.
-                    </p>
-                </div>
-
-                <form id="formOrcamento">
-                    <div class="campo">
-                        <label for="nome">Seu nome</label>
-                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
-                    </div>
-
-                    <div class="campo">
-                        <label for="servico">Qual serviço você precisa?</label>
-                        <select id="servico" name="servico" required>
-                            <option value="">Selecione um serviço</option>
-                            <option value="Manutenção de computadores">
-                                Manutenção de computadores
-                            </option>
-                            <option value="Redes de computadores">
-                                Redes de computadores
-                            </option>
-                            <option value="Suporte técnico">
-                                Suporte técnico
-                            </option>
-                            <option value="Outro serviço">
-                                Outro serviço
-                            </option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="mensagem">Descreva o que você precisa</label>
-                        <textarea id="mensagem" name="mensagem" rows="4"
-                            placeholder="Conte um pouco sobre o problema ou serviço..." required></textarea>
-                    </div>
-
-                    <button type="submit" class="botao-orcamento">
-                        Solicitar orçamento pelo WhatsApp
-                    </button>
-                </form>
-            </section>
-
-
-    </main>
-
-    <footer>
-        <p>© 2026 AC TECH — Soluções em TI</p>
-    </footer>
 </body>
-
 </html>
