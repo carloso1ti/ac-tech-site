@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="AC TECH - Manutenção de computadores, suporte técnico e redes residenciais em Natal/RN.">
+  <meta name="description" content="AC TECH - Manutenção de computadores, redes, Wi-Fi e suporte técnico residencial em Natal/RN.">
 
   <meta name="theme-color" content="#0b1425">
 
@@ -16,6 +16,8 @@
 </head>
 
 <body>
+
+<!-- CABEÇALHO -->
 
 <header class="header">
   <div class="container nav-container">
@@ -28,121 +30,216 @@
       </span>
     </a>
 
-    <nav class="menu">
+    <nav class="menu" id="menu">
       <a href="#inicio">Início</a>
       <a href="#servicos">Serviços</a>
       <a href="#sobre">Sobre</a>
-      <a href="#solicitar">Solicitar atendimento</a>
+      <a href="#solicitar">Atendimento</a>
+      <a href="#faq">Dúvidas</a>
     </nav>
 
-    <a class="btn-nav"
-       href="https://wa.me/5584994192821"
-       target="_blank"
-       rel="noopener noreferrer">
-      WhatsApp
-    </a>
+    <div class="nav-actions">
 
+      <button id="temaBtn" class="icon-btn"
+        type="button" aria-label="Alternar tema">
+        ☾
+      </button>
+
+      <a class="btn-nav"
+        href="https://www.instagram.com/ac_tech.info/"
+        target="_blank" rel="noopener noreferrer">
+        Instagram
+      </a>
+
+      <button id="menuBtn" class="menu-btn"
+        type="button" aria-label="Abrir menu"
+        aria-expanded="false" aria-controls="menu">
+        ☰
+      </button>
+
+    </div>
   </div>
 </header>
 
 <main>
 
+<!-- PÁGINA INICIAL -->
+
 <section class="hero" id="inicio">
   <div class="container hero-content">
 
     <div class="hero-text">
-      <span class="tag">ATENDIMENTO RESIDENCIAL</span>
+
+      <span class="tag">● TECNOLOGIA PERTO DE VOCÊ</span>
 
       <h1>
-        Tecnologia e soluções
-        <span>para sua casa.</span>
+        Soluções inteligentes
+        <span>para sua tecnologia.</span>
       </h1>
 
       <p>
-        Manutenção de computadores, suporte técnico
-        e instalação de redes. Solicite seu atendimento
-        com a AC TECH.
+        Manutenção de computadores, instalação de redes,
+        configuração de Wi-Fi e suporte técnico residencial
+        em Natal/RN.
       </p>
 
-      <a href="#solicitar" class="btn-primary">
-        Solicitar um serviço
-      </a>
+      <div class="button-group">
+
+        <a href="#solicitar" class="btn-primary">
+          Solicitar atendimento →
+        </a>
+
+        <a href="https://www.instagram.com/ac_tech.info/"
+          target="_blank" rel="noopener noreferrer"
+          class="btn-outline">
+          Conheça nosso Instagram
+        </a>
+
+      </div>
 
       <div class="hero-info">
         <span>✓ Atendimento mediante agendamento</span>
         <span>✓ Orçamento antes da execução</span>
+        <span>✓ Soluções personalizadas</span>
       </div>
+
     </div>
 
     <div class="hero-card">
+      <span class="status-tag">● ATENDIMENTO RESIDENCIAL</span>
+
       <div class="hero-symbol">AC</div>
+
       <h2>AC TECH</h2>
       <p>Redes • Manutenção • Tecnologia</p>
+
       <div class="card-line"></div>
-      <span>Soluções em informática residencial</span>
+
+      <span>Tecnologia, cuidado e confiança.</span>
     </div>
 
   </div>
 </section>
 
-<section class="services section" id="servicos">
+<!-- DIFERENCIAIS -->
+
+<section class="benefits">
+  <div class="container benefits-grid">
+
+    <div>
+      <strong>Atendimento</strong>
+      <small>Residencial</small>
+    </div>
+
+    <div>
+      <strong>Orçamento</strong>
+      <small>Personalizado</small>
+    </div>
+
+    <div>
+      <strong>Suporte</strong>
+      <small>Especializado</small>
+    </div>
+
+    <div>
+      <strong>Natal/RN</strong>
+      <small>Consulte disponibilidade</small>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+
+<section class="section services" id="servicos">
   <div class="container">
 
     <div class="section-heading">
-      <span class="tag">O QUE FAZEMOS</span>
-      <h2>Nossos serviços</h2>
-      <p>Escolha a solução que você precisa.</p>
+      <span class="tag">NOSSAS SOLUÇÕES</span>
+      <h2>Como podemos ajudar?</h2>
+      <p>Escolha o serviço que você precisa.</p>
     </div>
 
     <div class="service-grid">
 
       <article class="service-card">
-        <div class="service-icon">01</div>
-        <h3>Manutenção</h3>
-        <p>
-          Diagnóstico, limpeza preventiva,
-          montagem e manutenção de computadores
-          e notebooks.
-        </p>
+        <div class="service-icon">🖥</div>
+        <h3>Manutenção de computadores</h3>
+        <p>Diagnóstico, reparos e manutenção corretiva de computadores.</p>
         <a href="#solicitar" data-service="Manutenção de computador">
-          Solicitar serviço →
+          Solicitar orçamento →
         </a>
       </article>
 
       <article class="service-card">
-        <div class="service-icon">02</div>
-        <h3>Redes</h3>
-        <p>
-          Instalação de cabeamento, pontos de rede,
-          conectores RJ45 e organização de infraestrutura.
-        </p>
+        <div class="service-icon">💻</div>
+        <h3>Manutenção de notebooks</h3>
+        <p>Diagnóstico de problemas, configurações e manutenção.</p>
+        <a href="#solicitar" data-service="Manutenção de notebook">
+          Solicitar orçamento →
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">⚙</div>
+        <h3>Limpeza preventiva</h3>
+        <p>Higienização e cuidados preventivos com equipamentos.</p>
+        <a href="#solicitar" data-service="Limpeza preventiva">
+          Solicitar orçamento →
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">💾</div>
+        <h3>Formatação e instalação</h3>
+        <p>Instalação de sistemas operacionais, drivers e configurações.</p>
+        <a href="#solicitar" data-service="Formatação e configuração">
+          Solicitar orçamento →
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Upgrade de equipamentos</h3>
+        <p>Instalação de SSD, memória RAM e substituição de componentes.</p>
+        <a href="#solicitar" data-service="Upgrade de SSD ou memória RAM">
+          Solicitar orçamento →
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Redes cabeadas</h3>
+        <p>Instalação de pontos de rede, cabeamento e conectores RJ45.</p>
         <a href="#solicitar" data-service="Instalação de rede">
-          Solicitar serviço →
+          Solicitar orçamento →
         </a>
       </article>
 
       <article class="service-card">
-        <div class="service-icon">03</div>
-        <h3>Suporte técnico</h3>
-        <p>
-          Configuração de computadores,
-          periféricos e resolução de problemas
-          técnicos.
-        </p>
-        <a href="#solicitar" data-service="Suporte técnico">
-          Solicitar serviço →
-        </a>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">04</div>
-        <h3>Wi-Fi e instalações</h3>
-        <p>
-          Configuração de roteadores, switches,
-          repetidores e access points.
-        </p>
+        <div class="service-icon">📡</div>
+        <h3>Wi-Fi e roteadores</h3>
+        <p>Configuração de roteadores, repetidores e redes sem fio.</p>
         <a href="#solicitar" data-service="Configuração de Wi-Fi">
-          Solicitar serviço →
+          Solicitar orçamento →
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">📶</div>
+        <h3>Access points</h3>
+        <p>Instalação e configuração de pontos de acesso wireless.</p>
+        <a href="#solicitar" data-service="Instalação de access point">
+          Solicitar orçamento →
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🖨</div>
+        <h3>Impressoras</h3>
+        <p>Instalação, configuração e conexão de impressoras à rede.</p>
+        <a href="#solicitar" data-service="Configuração de impressora">
+          Solicitar orçamento →
         </a>
       </article>
 
@@ -150,83 +247,134 @@
   </div>
 </section>
 
-<section class="about section" id="sobre">
-  <div class="container about-content">
+<!-- COMO FUNCIONA -->
 
-    <div>
-      <span class="tag">SOBRE A EMPRESA</span>
-      <h2>Conheça a AC TECH</h2>
-
-      <p>
-        A AC TECH trabalha com serviços de informática,
-        manutenção de computadores e soluções em redes.
-      </p>
-
-      <p>
-        Nosso objetivo é entender a necessidade de cada
-        cliente, apresentar um orçamento e executar
-        o serviço após a aprovação.
-      </p>
-    </div>
-
-    <div class="about-box">
-      <span>AC</span>
-      <h3>AC TECH</h3>
-      <p>Redes • Manutenção • Tecnologia</p>
-    </div>
-
-  </div>
-</section>
-
-<section class="request section" id="solicitar">
+<section class="section" id="processo">
   <div class="container">
 
     <div class="section-heading">
-      <span class="tag">ATENDIMENTO ONLINE</span>
-      <h2>Solicite seu serviço</h2>
+      <span class="tag">SIMPLES E PRÁTICO</span>
+      <h2>Como funciona?</h2>
+    </div>
+
+    <div class="steps-grid">
+
+      <article class="step">
+        <span>01</span>
+        <h3>Escolha o serviço</h3>
+        <p>Selecione a solução desejada.</p>
+      </article>
+
+      <article class="step">
+        <span>02</span>
+        <h3>Envie a solicitação</h3>
+        <p>Preencha os dados e envie pelo WhatsApp.</p>
+      </article>
+
+      <article class="step">
+        <span>03</span>
+        <h3>Receba o orçamento</h3>
+        <p>Conversamos sobre sua necessidade.</p>
+      </article>
+
+      <article class="step">
+        <span>04</span>
+        <h3>Agende o serviço</h3>
+        <p>Após aprovação, combinamos o atendimento.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+
+<section class="section about" id="sobre">
+  <div class="container about-content">
+
+    <div>
+      <span class="tag">QUEM SOMOS</span>
+      <h2>Conheça a AC TECH</h2>
+
       <p>
-        Preencha o formulário. Sua solicitação
-        será preparada para envio pelo WhatsApp.
+        A AC TECH oferece soluções em informática,
+        manutenção de computadores e infraestrutura
+        de redes residenciais.
       </p>
+
+      <p>
+        Nosso objetivo é oferecer um atendimento
+        responsável, transparente e adequado às
+        necessidades de cada cliente.
+      </p>
+
+      <a href="https://www.instagram.com/ac_tech.info/"
+        target="_blank" rel="noopener noreferrer"
+        class="btn-primary">
+        Siga @ac_tech.info
+      </a>
+    </div>
+
+    <div class="about-box">
+      <div class="hero-symbol">AC</div>
+      <h2>AC TECH</h2>
+      <p>Redes • Manutenção • Tecnologia</p>
+      <p>Natal — Rio Grande do Norte</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMULÁRIO -->
+
+<section class="section request" id="solicitar">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="tag">CENTRAL DE ATENDIMENTO</span>
+      <h2>Solicite seu serviço</h2>
+      <p>Preencha os dados para preparar seu atendimento.</p>
     </div>
 
     <form id="formSolicitacao" class="request-form">
+
+      <div class="form-title">
+        <h3>Nova solicitação</h3>
+        <span>AC TECH</span>
+      </div>
 
       <div class="form-grid">
 
         <div class="field">
           <label for="nome">Nome completo *</label>
-          <input
-            type="text"
-            id="nome"
-            placeholder="Digite seu nome"
-            required
-            maxlength="100">
+          <input type="text" id="nome" required
+            maxlength="100" autocomplete="name"
+            placeholder="Digite seu nome">
         </div>
 
         <div class="field">
-          <label for="telefone">Seu WhatsApp *</label>
-          <input
-            type="tel"
-            id="telefone"
-            placeholder="(84) 99999-9999"
-            required>
+          <label for="telefone">WhatsApp *</label>
+          <input type="tel" id="telefone" required
+            maxlength="15" autocomplete="tel-national"
+            placeholder="(84) 99999-9999">
         </div>
 
         <div class="field">
           <label for="bairro">Bairro *</label>
-          <input
-            type="text"
-            id="bairro"
-            placeholder="Seu bairro"
-            required
-            maxlength="80">
+          <input type="text" id="bairro" required
+            maxlength="80" placeholder="Seu bairro">
         </div>
 
         <div class="field">
+          <label for="cidade">Cidade *</label>
+          <input type="text" id="cidade" required
+            value="Natal" maxlength="80">
+        </div>
+
+        <div class="field full">
           <label for="servico">Tipo de serviço *</label>
           <select id="servico" required>
-            <option value="">Selecione uma opção</option>
+            <option value="">Selecione um serviço</option>
             <option>Manutenção de computador</option>
             <option>Manutenção de notebook</option>
             <option>Limpeza preventiva</option>
@@ -238,80 +386,242 @@
             <option>Configuração de Wi-Fi</option>
             <option>Configuração de roteador</option>
             <option>Instalação de access point</option>
+            <option>Configuração de impressora</option>
             <option>Suporte técnico</option>
             <option>Outro serviço</option>
           </select>
         </div>
 
-        <div class="field full">
+        <div class="field">
           <label for="equipamento">Equipamento</label>
           <select id="equipamento">
+            <option>Não informado</option>
             <option>Computador desktop</option>
             <option>Notebook</option>
             <option>Roteador</option>
             <option>Switch</option>
             <option>Access point</option>
+            <option>Impressora</option>
             <option>Outro</option>
           </select>
         </div>
 
+        <div class="field">
+          <label for="prioridade">Prioridade</label>
+          <select id="prioridade">
+            <option>Normal</option>
+            <option>Urgente</option>
+            <option>Preventiva</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="atendimento">Tipo de atendimento</label>
+          <select id="atendimento">
+            <option>Presencial</option>
+            <option>Remoto, se disponível</option>
+            <option>A combinar</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="horario">Horário de preferência</label>
+          <select id="horario">
+            <option>A combinar</option>
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Noite</option>
+            <option>Final de semana</option>
+          </select>
+        </div>
+
         <div class="field full">
-          <label for="descricao">Descreva o que você precisa *</label>
-          <textarea
-            id="descricao"
-            rows="5"
-            placeholder="Explique o problema ou o serviço que deseja contratar..."
-            required
-            maxlength="1000"></textarea>
+          <label for="descricao">Descrição do serviço *</label>
+          <textarea id="descricao" rows="5"
+            required maxlength="1000"
+            placeholder="Descreva o problema ou serviço desejado..."></textarea>
+          <small id="contador">0 / 1000 caracteres</small>
         </div>
 
       </div>
 
+      <div class="privacy-note">
+        <label>
+          <input type="checkbox" id="consentimento" required>
+          Concordo em compartilhar os dados informados
+          com a AC TECH pelo WhatsApp para solicitar atendimento.
+        </label>
+      </div>
+
       <p class="form-note">
-        * Campos obrigatórios.
-        O envio não representa confirmação de agendamento
-        ou aprovação de orçamento.
+        A solicitação não confirma agendamento,
+        disponibilidade ou aprovação de orçamento.
+        Não informe senhas ou dados bancários.
       </p>
 
       <button type="submit" class="btn-primary btn-submit">
-        Enviar solicitação pelo WhatsApp
+        Conferir minha solicitação →
       </button>
 
     </form>
   </div>
 </section>
 
-<section class="contact section">
-  <div class="container contact-content">
-    <h2>Precisa de atendimento?</h2>
+<!-- PRÉVIA DA SOLICITAÇÃO -->
+
+<dialog id="modal" class="modal">
+
+  <div class="modal-header">
+    <h2>Confira sua solicitação</h2>
+    <button type="button" id="fecharModal"
+      class="icon-btn" aria-label="Fechar">✕</button>
+  </div>
+
+  <p>Verifique os dados antes de enviar.</p>
+
+  <pre id="previa"></pre>
+
+  <button id="enviarWhatsApp" type="button"
+    class="btn-primary btn-submit whatsapp-btn">
+    Enviar pelo WhatsApp
+  </button>
+
+  <button id="copiarMensagem" type="button"
+    class="btn-secondary btn-submit">
+    Copiar solicitação
+  </button>
+
+  <p id="feedback" role="status"></p>
+
+</dialog>
+
+<!-- PERGUNTAS FREQUENTES -->
+
+<section class="section faq" id="faq">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="tag">PERGUNTAS FREQUENTES</span>
+      <h2>Precisa tirar alguma dúvida?</h2>
+    </div>
+
+    <div class="faq-list">
+
+      <details>
+        <summary>Como solicito um orçamento?</summary>
+        <p>Preencha o formulário e envie sua solicitação pelo WhatsApp.</p>
+      </details>
+
+      <details>
+        <summary>O atendimento é realizado em domicílio?</summary>
+        <p>Sim, mediante consulta de disponibilidade, localização e agendamento.</p>
+      </details>
+
+      <details>
+        <summary>Quanto custa um serviço?</summary>
+        <p>O valor depende do serviço, equipamento e deslocamento necessário.</p>
+      </details>
+
+      <details>
+        <summary>Meu atendimento está confirmado após o envio?</summary>
+        <p>Não. O atendimento será confirmado após contato e agendamento.</p>
+      </details>
+
+      <details>
+        <summary>Onde posso acompanhar a AC TECH?</summary>
+        <p>No Instagram @ac_tech.info e pelo WhatsApp oficial.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+
+<section class="section contact">
+  <div class="container">
+
+    <h2>Vamos resolver seu problema?</h2>
     <p>Entre em contato com a AC TECH.</p>
 
-    <a href="https://wa.me/5584994192821"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="btn-primary">
-      Falar pelo WhatsApp
-    </a>
+    <div class="button-group center">
+
+      <a href="https://wa.me/5584994192821"
+        target="_blank" rel="noopener noreferrer"
+        class="btn-primary whatsapp-btn">
+        Falar pelo WhatsApp
+      </a>
+
+      <a href="https://www.instagram.com/ac_tech.info/"
+        target="_blank" rel="noopener noreferrer"
+        class="btn-instagram">
+        Acessar Instagram
+      </a>
+
+    </div>
   </div>
 </section>
 
 </main>
 
+<!-- RODAPÉ -->
+
 <footer class="footer">
-  <div class="container">
-    <strong>AC TECH</strong>
-    <p>Redes • Manutenção • Tecnologia</p>
-    <p>© <span id="ano"></span> AC TECH. Todos os direitos reservados.</p>
+  <div class="container footer-grid">
+
+    <div>
+      <h2>AC TECH</h2>
+      <p>Redes • Manutenção • Tecnologia</p>
+      <p>Natal/RN</p>
+    </div>
+
+    <div>
+      <h3>Contato</h3>
+      <a href="https://wa.me/5584994192821"
+        target="_blank" rel="noopener noreferrer">
+        (84) 99419-2821
+      </a>
+
+      <a href="https://www.instagram.com/ac_tech.info/"
+        target="_blank" rel="noopener noreferrer">
+        @ac_tech.info
+      </a>
+    </div>
+
+    <div>
+      <h3>Navegação</h3>
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#solicitar">Solicitar atendimento</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © <span id="ano"></span> AC TECH.
+    Todos os direitos reservados.
   </div>
 </footer>
 
-<a class="whatsapp-float"
-   href="https://wa.me/5584994192821"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Falar com a AC TECH pelo WhatsApp">
-  WhatsApp
-</a>
+<!-- BOTÕES FLUTUANTES -->
+
+<div class="floating-buttons">
+
+  <a class="float-instagram"
+    href="https://www.instagram.com/ac_tech.info/"
+    target="_blank" rel="noopener noreferrer"
+    aria-label="Instagram da AC TECH">
+    Instagram
+  </a>
+
+  <a class="float-whatsapp"
+    href="https://wa.me/5584994192821"
+    target="_blank" rel="noopener noreferrer"
+    aria-label="WhatsApp da AC TECH">
+    WhatsApp
+  </a>
+
+</div>
 
 </body>
 </html>
