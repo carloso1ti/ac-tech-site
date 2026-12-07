@@ -1,23 +1,23 @@
 
 "use strict";
 
-/* =========================================
-   AC TECH 4.0 PRO - CODIGO OFICIAL
-   SISTEMA DE ORCAMENTOS E ATENDIMENTO
-========================================= */
+/* ==========================================
+   AC TECH 4.2 PRO - PREMIUM EXPERIENCE
+   CODIGO OFICIAL JAVASCRIPT
+========================================== */
 
-// CONFIGURACOES COMERCIAIS
+// 01 - CONFIGURACOES COMERCIAIS
 
 const CONFIG = {
+  empresa: "AC TECH",
   whatsapp: "5584994192821",
+  instagram: "ac_tech.info",
   minimo: 50,
   valorKm: 3.00,
-  precosAprovados: true
+  armazenamento: "ac-tech-carrinho-v42"
 };
 
-// =========================================
-// TABELA OFICIAL DE SERVICOS
-// =========================================
+// 02 - TABELA OFICIAL DE PRECOS
 
 const SERVICOS = [
 
@@ -38,7 +38,7 @@ const SERVICOS = [
 
   ["corretiva", "Manutenção corretiva",
     "Manutenção", 150,
-    "Reparo após diagnóstico.",
+    "Reparo após avaliação técnica.",
     "serviço", true],
 
   ["formatacao", "Formatação e configuração",
@@ -53,7 +53,7 @@ const SERVICOS = [
 
   ["montagem", "Montagem de computador",
     "Hardware", 150,
-    "Montagem de componentes fornecidos.",
+    "Montagem dos componentes fornecidos.",
     "serviço", false],
 
   ["ssd", "Instalação de SSD ou HD",
@@ -73,7 +73,7 @@ const SERVICOS = [
 
   ["impressora", "Configuração de impressora",
     "Suporte", 80,
-    "Configuração e conexão da impressora.",
+    "Instalação e conexão da impressora.",
     "unidade", false],
 
   ["roteador", "Configuração de roteador",
@@ -83,7 +83,7 @@ const SERVICOS = [
 
   ["repetidor", "Configuração de repetidor Wi-Fi",
     "Redes", 50,
-    "Configuração do repetidor.",
+    "Configuração do repetidor de sinal.",
     "unidade", false],
 
   ["apconfig", "Configuração de access point",
@@ -93,7 +93,7 @@ const SERVICOS = [
 
   ["apinst", "Instalação física de access point",
     "Redes", 100,
-    "Instalação conforme condições do local.",
+    "Instalação conforme avaliação do local.",
     "unidade", true],
 
   ["rj45", "Crimpagem RJ45",
@@ -103,17 +103,17 @@ const SERVICOS = [
 
   ["ponto", "Instalação de ponto de rede",
     "Redes", 80,
-    "Cabeamento conforme avaliação do local.",
+    "Instalação conforme avaliação do cabeamento.",
     "ponto", true],
 
   ["remoto", "Suporte técnico remoto",
     "Suporte", 50,
-    "Suporte por hora, se disponível.",
+    "Atendimento remoto por hora.",
     "hora", false],
 
   ["presencial", "Suporte técnico presencial",
     "Suporte", 60,
-    "Suporte por hora.",
+    "Atendimento presencial por hora.",
     "hora", false],
 
   ["pacotepc", "PC Essencial",
@@ -149,49 +149,78 @@ const SERVICOS = [
   })
 );
 
-// =========================================
-// FUNCOES AUXILIARES
-// =========================================
+// COMPOSICAO DOS PACOTES
+
+const COMPOSICAO = {
+  pacotepc: ["pc", "formatacao"],
+  pacotenote: ["notebook", "formatacao"],
+  pacotewifi: ["roteador", "repetidor"],
+  pacoteupgrade: ["ssd", "ram", "formatacao"]
+};
+
+// ICONES DAS CATEGORIAS
+
+const ICONES = {
+  "Manutenção": "⚙",
+  "Software": "▣",
+  "Hardware": "💻",
+  "Redes": "⌁",
+  "Suporte": "◎",
+  "Pacotes": "✦"
+};
+
+// 03 - FUNCOES AUXILIARES
 
 const $ = id => document.getElementById(id);
 
-const moeda = v => v.toLocaleString("pt-BR", {
-  style: "currency",
-  currency: "BRL"
-});
+const moeda = valor =>
+  Number(valor).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
 
-const arred = v =>
-  Math.round((v + Number.EPSILON) * 100) / 100;
+const arredondar = valor =>
+  Math.round((valor + Number.EPSILON) * 100) / 100;
 
-const carrinho = new Map();
-
-let mensagem = "";
-let textoImpressao = "";
-
-const normalizar = s =>
-  s.normalize("NFD")
+const normalizar = texto =>
+  texto.normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 
-function el(tag, classe, texto) {
+const servicoPorId = id =>
+  SERVICOS.find(s => s.id === id);
 
-  const n = document.createElement(tag);
+const carrinho = new Map();
+
+let categoriaAtual = "";
+
+let mensagemAtual = "";
+
+let protocoloAtual = "";
+
+let timerNotificacao;
+
+// CRIAR ELEMENTOS COM SEGURANCA
+
+function elemento(tag, classe, texto) {
+
+  const node = document.createElement(tag);
 
   if (classe) {
-    n.className = classe;
+    node.className = classe;
   }
 
   if (texto !== undefined) {
-    n.textContent = texto;
+    node.textContent = texto;
   }
 
-  return n;
+  return node;
 
 }
 
 function botao(texto, acao, classe = "btn") {
 
-  const b = el("button", classe, texto);
+  const b = elemento("button", classe, texto);
 
   b.type = "button";
 
@@ -201,21 +230,305 @@ function botao(texto, acao, classe = "btn") {
 
 }
 
-// =========================================
-// COMPATIBILIDADE DE ATENDIMENTO
-// =========================================
+// 04 - NOTIFICACOES
 
-function compat(s) {
+function notificar(texto) {
 
-  return $("tipo").value === "remoto"
-    ? s.id === "remoto"
-    : s.id !== "remoto";
+  const aviso = $("notificacao");
+
+  aviso.textContent = texto;
+
+  aviso.hidden = false;
+
+  clearTimeout(timerNotificacao);
+
+  timerNotificacao = setTimeout(() => {
+
+    aviso.hidden = true;
+
+  }, 2800);
 
 }
 
-// =========================================
-// CATALOGO DE SERVICOS
-// =========================================
+// 05 - SALVAR CARRINHO
+
+function salvarCarrinho() {
+
+  try {
+
+    const dados = {
+      itens: [...carrinho.entries()],
+      tipo: $("tipo").value,
+      km: $("km").value
+    };
+
+    localStorage.setItem(
+      CONFIG.armazenamento,
+      JSON.stringify(dados)
+    );
+
+  } catch (erro) {
+
+    console.warn("Armazenamento indisponível.");
+
+  }
+
+}
+
+// RECUPERAR CARRINHO
+
+function carregarCarrinho() {
+
+  try {
+
+    const salvo = localStorage.getItem(
+      CONFIG.armazenamento
+    );
+
+    if (!salvo) {
+      return;
+    }
+
+    const dados = JSON.parse(salvo);
+
+    if (
+      dados.tipo === "presencial" ||
+      dados.tipo === "remoto"
+    ) {
+
+      $("tipo").value = dados.tipo;
+
+    }
+
+    if (
+      typeof dados.km === "string" &&
+      dados.km.trim() !== "" &&
+      Number.isFinite(Number(dados.km)) &&
+      Number(dados.km) >= 0 &&
+      Number(dados.km) <= 500
+    ) {
+
+      $("km").value = dados.km;
+
+    }
+
+    if (Array.isArray(dados.itens)) {
+
+      dados.itens.forEach(item => {
+
+        if (!Array.isArray(item)) {
+          return;
+        }
+
+        const [id, quantidade] = item;
+
+        const servico = servicoPorId(id);
+
+        if (
+          servico &&
+          compativel(servico) &&
+          Number.isInteger(quantidade) &&
+          quantidade > 0 &&
+          quantidade <= 99
+        ) {
+
+          carrinho.set(id, quantidade);
+
+        }
+
+      });
+
+    }
+
+  } catch (erro) {
+
+    console.warn("Não foi possível restaurar o carrinho.");
+
+  }
+
+}
+
+// 06 - TIPO DE ATENDIMENTO
+
+function compativel(servico) {
+
+  return $("tipo").value === "remoto"
+
+    ? servico.id === "remoto"
+
+    : servico.id !== "remoto";
+
+}
+
+function atualizarTipo() {
+
+  const remoto = $("tipo").value === "remoto";
+
+  $("campoKm").hidden = remoto;
+
+  $("km").disabled = remoto;
+
+  $("km").required = !remoto;
+
+  let removidos = 0;
+
+  for (const id of carrinho.keys()) {
+
+    const servico = servicoPorId(id);
+
+    if (!servico || !compativel(servico)) {
+
+      carrinho.delete(id);
+
+      removidos++;
+
+    }
+
+  }
+
+  if (removidos) {
+
+    notificar(
+      "Serviços incompatíveis foram removidos do carrinho."
+    );
+
+  }
+
+  renderCarrinho();
+
+}
+
+$("tipo").addEventListener("change", atualizarTipo);
+
+// 07 - ADICIONAR SERVICOS
+
+function adicionarServico(id) {
+
+  const servico = servicoPorId(id);
+
+  if (!servico) {
+    return;
+  }
+
+  if (!compativel(servico)) {
+
+    const novoTipo = id === "remoto"
+      ? "remoto"
+      : "presencial";
+
+    const confirmar = window.confirm(
+
+      "Este serviço exige atendimento " +
+      novoTipo +
+      ". Deseja alterar o tipo de atendimento? " +
+      "Serviços incompatíveis serão removidos."
+
+    );
+
+    if (!confirmar) {
+      return;
+    }
+
+    $("tipo").value = novoTipo;
+
+    atualizarTipo();
+
+  }
+
+  // VERIFICAR SERVICOS REPETIDOS EM PACOTES
+
+  const componentes = COMPOSICAO[id] || [];
+
+  const possuiComponente = componentes.some(
+    componente => carrinho.has(componente)
+  );
+
+  const possuiPacote = [...carrinho.keys()].some(
+    item => (COMPOSICAO[item] || []).includes(id)
+  );
+
+  if (possuiComponente || possuiPacote) {
+
+    const confirmar = window.confirm(
+
+      "Existe um serviço semelhante dentro de " +
+      "um pacote selecionado. Deseja adicionar " +
+      "mesmo assim?"
+
+    );
+
+    if (!confirmar) {
+      return;
+    }
+
+  }
+
+  const quantidade = carrinho.get(id) || 0;
+
+  if (quantidade >= 99) {
+
+    notificar("Quantidade máxima atingida.");
+
+    return;
+
+  }
+
+  carrinho.set(id, quantidade + 1);
+
+  renderCarrinho();
+
+  notificar("✓ " + servico.nome + " adicionado.");
+
+}
+
+// 08 - FILTROS POR CATEGORIA
+
+function renderCategorias() {
+
+  const categorias = [
+    "",
+    ...new Set(SERVICOS.map(s => s.categoria))
+  ];
+
+  $("categorias").replaceChildren();
+
+  categorias.forEach(categoria => {
+
+    const texto = categoria
+
+      ? (ICONES[categoria] || "") + " " + categoria
+
+      : "Todos os serviços";
+
+    const classe =
+      "category-tab" +
+      (categoria === categoriaAtual ? " active" : "");
+
+    const b = botao(texto, () => {
+
+      categoriaAtual = categoria;
+
+      renderCategorias();
+
+      renderCatalogo();
+
+    }, classe);
+
+    b.setAttribute(
+
+      "aria-pressed",
+
+      String(categoria === categoriaAtual)
+
+    );
+
+    $("categorias").append(b);
+
+  });
+
+}
+
+// 09 - CATALOGO
 
 function renderCatalogo() {
 
@@ -223,91 +536,82 @@ function renderCatalogo() {
     $("busca").value.trim()
   );
 
-  const cat = $("categoria").value;
+  const lista = SERVICOS.filter(servico =>
 
-  const lista = SERVICOS.filter(s =>
-    (!cat || s.categoria === cat) &&
+    (
+      !categoriaAtual ||
+      servico.categoria === categoriaAtual
+    ) &&
+
     normalizar(
-      s.nome + " " + s.descricao
+
+      servico.nome + " " +
+      servico.descricao + " " +
+      servico.categoria
+
     ).includes(busca)
+
   );
 
   $("catalogo").replaceChildren();
 
-  lista.forEach(s => {
+  $("resultadoBusca").textContent =
 
-    const card = el("article", "service");
+    lista.length +
+    (lista.length === 1
+      ? " serviço encontrado"
+      : " serviços encontrados");
 
-    const b = botao("Adicionar ao orçamento", () => {
+  lista.forEach(servico => {
 
-      if (!compat(s)) {
+    const card = elemento("article", "service");
 
-        alert(
-          s.id === "remoto"
-            ? "Selecione atendimento remoto no formulário."
-            : "Este serviço exige atendimento presencial. Altere o tipo de atendimento."
-        );
+    card.dataset.category = servico.categoria;
 
-        return;
+    const adicionar = botao(
 
-      }
+      "+ Adicionar ao orçamento",
 
-      carrinho.set(
-        s.id,
-        Math.min(99, (carrinho.get(s.id) || 0) + 1)
-      );
+      () => adicionarServico(servico.id)
 
-      renderCarrinho();
-
-      b.textContent = "Adicionado ✓";
-
-      setTimeout(() => {
-
-        b.textContent = "Adicionar ao orçamento";
-
-      }, 900);
-
-    });
-
-    card.dataset.category = s.categoria;
-
-    const simbolos = {
-      "Manutenção": "⚙",
-      "Software": "⌘",
-      "Hardware": "▣",
-      "Redes": "⌁",
-      "Suporte": "◎",
-      "Pacotes": "✦"
-    };
+    );
 
     card.append(
 
-      el(
+      elemento(
         "span",
         "service-symbol",
-        simbolos[s.categoria] || "+"
+        ICONES[servico.categoria] || "+"
       ),
 
-      el("span", "category", s.categoria),
+      elemento(
+        "span",
+        "service-category",
+        servico.categoria
+      ),
 
-      el("h3", "", s.nome),
+      elemento("h3", "", servico.nome),
 
-      el("p", "muted", s.descricao),
+      elemento("p", "", servico.descricao),
 
-      el(
+      elemento(
         "div",
         "price",
-        (s.inicial ? "A partir de " : "") +
-        moeda(s.preco)
+        moeda(servico.preco)
       ),
 
-      el(
-        "p",
-        "muted",
-        "Por " + s.unidade
+      elemento(
+
+        "div",
+
+        "price-label",
+
+        (servico.inicial ? "A partir de · " : "") +
+        "Por " + servico.unidade
+
       ),
 
-      b
+      adicionar
 
     );
 
@@ -318,75 +622,198 @@ function renderCatalogo() {
   if (!lista.length) {
 
     $("catalogo").append(
-      el(
+
+      elemento(
         "p",
         "muted",
-        "Nenhum serviço encontrado."
+        "Nenhum serviço encontrado. Tente outra pesquisa."
       )
+
     );
 
   }
 
 }
 
-// =========================================
-// ITENS DO CARRINHO
-// =========================================
+$("busca").addEventListener(
+  "input",
+  renderCatalogo
+);
 
-function itens() {
+// 10 - COMPARACAO DE PACOTES
+
+function renderPacotes() {
+
+  $("listaPacotes").replaceChildren();
+
+  SERVICOS.filter(
+
+    s => s.categoria === "Pacotes"
+
+  ).forEach(servico => {
+
+    const componentes =
+      COMPOSICAO[servico.id] || [];
+
+    const valorSeparado = componentes.reduce(
+
+      (total, id) =>
+        total + servicoPorId(id).preco,
+
+      0
+
+    );
+
+    const economia = arredondar(
+      valorSeparado - servico.preco
+    );
+
+    const card = elemento(
+      "article",
+      "package-card"
+    );
+
+    card.append(
+
+      elemento(
+        "span",
+        "service-symbol",
+        "✦"
+      ),
+
+      elemento("h3", "", servico.nome),
+
+      elemento("p", "", servico.descricao)
+
+    );
+
+    if (economia > 0) {
+
+      card.append(
+
+        elemento(
+
+          "span",
+
+          "saving",
+
+          "Economize " + moeda(economia)
+
+        ),
+
+        elemento(
+
+          "p",
+
+          "",
+
+          "Separadamente: " + moeda(valorSeparado)
+
+        )
+
+      );
+
+    } else {
+
+      card.append(
+
+        elemento(
+
+          "p",
+
+          "package-note",
+
+          "Serviços separados: " +
+          moeda(valorSeparado) +
+          ". Compare as opções antes de contratar."
+
+        )
+
+      );
+
+    }
+
+    card.append(
+
+      elemento("div", "price", moeda(servico.preco)),
+
+      botao(
+        "Selecionar pacote",
+        () => adicionarServico(servico.id)
+      )
+
+    );
+
+    $("listaPacotes").append(card);
+
+  });
+
+}
+
+// 11 - ITENS DO CARRINHO
+
+function itensCarrinho() {
 
   return SERVICOS
 
     .filter(s => carrinho.has(s.id))
 
     .map(s => ({
+
       ...s,
+
       qtd: carrinho.get(s.id)
+
     }));
 
 }
 
-// =========================================
-// ATUALIZAR CARRINHO
-// =========================================
+// 12 - ATUALIZAR CARRINHO
 
 function renderCarrinho() {
 
   $("carrinho").replaceChildren();
 
-  itens().forEach(s => {
+  itensCarrinho().forEach(servico => {
 
-    const row = el("div", "cart-row");
+    const row = elemento("div", "cart-row");
 
-    const info = el("div");
+    const info = elemento("div");
 
     info.append(
 
-      el("strong", "", s.nome),
+      elemento("strong", "", servico.nome),
 
-      el(
+      elemento(
+
         "div",
+
         "muted",
-        moeda(s.preco) +
+
+        moeda(servico.preco) +
         " × " +
-        s.qtd +
+        servico.qtd +
         " = " +
-        moeda(s.preco * s.qtd)
+        moeda(servico.preco * servico.qtd)
+
       )
 
     );
 
-    const qty = el("div", "qty");
+    const controles = elemento("div", "quantity");
 
     const menos = botao("−", () => {
 
-      if (s.qtd === 1) {
+      if (servico.qtd <= 1) {
 
-        carrinho.delete(s.id);
+        carrinho.delete(servico.id);
 
       } else {
 
-        carrinho.set(s.id, s.qtd - 1);
+        carrinho.set(
+          servico.id,
+          servico.qtd - 1
+        );
 
       }
 
@@ -395,39 +822,51 @@ function renderCarrinho() {
     }, "outline");
 
     menos.setAttribute(
+
       "aria-label",
-      "Reduzir " + s.nome
+
+      "Reduzir " + servico.nome
+
     );
 
     const mais = botao("+", () => {
 
-      carrinho.set(
-        s.id,
-        Math.min(99, s.qtd + 1)
-      );
+      if (servico.qtd < 99) {
 
-      renderCarrinho();
+        carrinho.set(
+          servico.id,
+          servico.qtd + 1
+        );
+
+        renderCarrinho();
+
+      }
 
     }, "outline");
 
     mais.setAttribute(
+
       "aria-label",
-      "Aumentar " + s.nome
+
+      "Aumentar " + servico.nome
+
     );
 
     const remover = botao("Remover", () => {
 
-      carrinho.delete(s.id);
+      carrinho.delete(servico.id);
 
       renderCarrinho();
 
+      notificar("Serviço removido.");
+
     }, "outline");
 
-    qty.append(
+    controles.append(
 
       menos,
 
-      el("span", "", s.qtd),
+      elemento("span", "", servico.qtd),
 
       mais,
 
@@ -435,7 +874,7 @@ function renderCarrinho() {
 
     );
 
-    row.append(info, qty);
+    row.append(info, controles);
 
     $("carrinho").append(row);
 
@@ -445,10 +884,14 @@ function renderCarrinho() {
 
     $("carrinho").append(
 
-      el(
-        "p",
-        "muted",
+      elemento(
+
+        "div",
+
+        "empty-cart",
+
         "Seu carrinho está vazio. Escolha um serviço no catálogo."
+
       )
 
     );
@@ -457,38 +900,64 @@ function renderCarrinho() {
 
   $("limpar").disabled = !carrinho.size;
 
-  $("navCount").textContent = itens().reduce(
-    (a, s) => a + s.qtd,
-    0
-  );
+  protocoloAtual = "";
 
   renderResumo();
 
+  salvarCarrinho();
+
 }
 
-// =========================================
-// CALCULO FINANCEIRO AUTOMATICO
-// =========================================
+// LIMPAR CARRINHO
+
+$("limpar").addEventListener("click", () => {
+
+  if (!carrinho.size) {
+    return;
+  }
+
+  if (!window.confirm("Deseja limpar o carrinho?")) {
+    return;
+  }
+
+  carrinho.clear();
+
+  renderCarrinho();
+
+  notificar("Carrinho limpo.");
+
+});
+
+// 13 - CALCULO FINANCEIRO
 
 function calcular() {
 
-  const subtotal = arred(
+  const itens = itensCarrinho();
 
-    itens().reduce(
-      (a, s) => a + s.preco * s.qtd,
+  const subtotal = arredondar(
+
+    itens.reduce(
+
+      (total, s) =>
+        total + s.preco * s.qtd,
+
       0
+
     )
 
   );
 
-  const minimo = carrinho.size
+  const complemento = itens.length
 
     ? Math.max(0, CONFIG.minimo - subtotal)
 
     : 0;
 
-  const remoto =
-    $("tipo").value === "remoto";
+  const mao = arredondar(
+    subtotal + complemento
+  );
+
+  const remoto = $("tipo").value === "remoto";
 
   const km = Number($("km").value);
 
@@ -506,43 +975,41 @@ function calcular() {
 
   );
 
-  const distancia = remoto
+  const distancia =
 
-    ? 0
+    remoto || !distanciaValida
 
-    : distanciaValida
+      ? 0
 
-      ? km * 2
+      : arredondar(km * 2);
 
-      : 0;
+  const deslocamento = itens.length
 
-  const taxa = arred(
-    distancia * CONFIG.valorKm
-  );
+    ? arredondar(distancia * CONFIG.valorKm)
+
+    : 0;
 
   return {
 
     subtotal,
 
-    minimo,
+    complemento,
 
-    mao: arred(subtotal + minimo),
+    mao,
 
     distancia,
 
     distanciaValida,
 
-    taxa,
+    deslocamento,
 
-    total: arred(subtotal + minimo + taxa)
+    total: arredondar(mao + deslocamento)
 
   };
 
 }
 
-// =========================================
-// RESUMO DO ORCAMENTO
-// =========================================
+// 14 - RESUMO FINANCEIRO
 
 function renderResumo() {
 
@@ -550,30 +1017,27 @@ function renderResumo() {
 
   $("resumo").replaceChildren();
 
-  const linha = (nome, valor) => {
+  function linha(nome, valor) {
 
-    const r = el("div", "line");
+    const node = elemento("div", "line");
 
-    r.append(
+    node.append(
 
-      el("span", "", nome),
+      elemento("span", "", nome),
 
-      el("strong", "", valor)
+      elemento("strong", "", valor)
 
     );
 
-    $("resumo").append(r);
+    $("resumo").append(node);
 
-  };
+  }
 
-  linha(
-    "Serviços",
-    moeda(c.subtotal)
-  );
+  linha("Serviços", moeda(c.subtotal));
 
   linha(
     "Complemento do mínimo",
-    moeda(c.minimo)
+    moeda(c.complemento)
   );
 
   linha(
@@ -582,197 +1046,218 @@ function renderResumo() {
   );
 
   linha(
+
     "Distância ida + volta",
+
     c.distanciaValida
+
       ? c.distancia.toLocaleString("pt-BR") + " km"
+
       : "A informar"
+
   );
 
   linha(
+
     "Deslocamento",
+
     c.distanciaValida
-      ? moeda(c.taxa)
+
+      ? moeda(c.deslocamento)
+
       : "A calcular"
+
   );
 
-  const total = el("div", "total");
+  const total = elemento("div", "total");
 
   total.append(
 
-    el(
+    elemento(
+
       "small",
+
       "",
+
       c.distanciaValida
+
         ? "TOTAL ESTIMADO"
+
         : "SUBTOTAL SEM DESLOCAMENTO"
+
     ),
 
-    el(
+    elemento(
+
       "strong",
+
       "",
-      moeda(
-        c.distanciaValida
-          ? c.total
-          : c.mao
-      )
+
+      moeda(c.total)
+
     ),
 
-    el(
+    elemento(
+
       "small",
+
       "",
-      CONFIG.precosAprovados
-        ? "Sujeito à confirmação"
-        : "SIMULAÇÃO — preços provisórios"
+
+      "Sujeito à confirmação da AC TECH"
+
     )
 
   );
 
   $("resumo").append(total);
 
-}
-
-// =========================================
-// TIPO DE ATENDIMENTO
-// =========================================
-
-function atualizarTipo() {
-
-  const remoto =
-    $("tipo").value === "remoto";
-
-  $("campoKm").hidden = remoto;
-
-  $("km").disabled = remoto;
-
-  $("km").required = !remoto;
-
-  const removidos = itens().filter(
-    s => !compat(s)
-  );
-
-  removidos.forEach(
-    s => carrinho.delete(s.id)
-  );
-
-  if (removidos.length) {
-
-    $("erro").textContent =
-      "Serviços incompatíveis com o novo tipo de atendimento foram removidos.";
-
-  }
-
-  renderCarrinho();
+  atualizarFlutuante();
 
 }
 
-$("tipo").addEventListener(
-  "change",
-  atualizarTipo
-);
+// 15 - CARRINHO FLUTUANTE
 
-$("km").addEventListener(
-  "input",
-  renderResumo
-);
+function atualizarFlutuante() {
 
-// =========================================
-// LIMPAR CARRINHO
-// =========================================
+  const quantidade = itensCarrinho().reduce(
 
-$("limpar").addEventListener("click", () => {
+    (total, servico) =>
+      total + servico.qtd,
 
-  carrinho.clear();
+    0
 
-  renderCarrinho();
+  );
 
-});
+  const c = calcular();
 
-// =========================================
-// BUSCA E FILTROS
-// =========================================
+  $("quantidadeFlutuante").textContent =
 
-$("busca").addEventListener(
-  "input",
-  renderCatalogo
-);
+    quantidade +
 
-$("categoria").addEventListener(
-  "change",
-  renderCatalogo
-);
+    (quantidade === 1 ? " item" : " itens");
 
-[...new Set(
-  SERVICOS.map(s => s.categoria)
-)]
+  $("totalFlutuante").textContent =
 
-.sort()
+    moeda(c.total) +
 
-.forEach(c => {
+    (
+      quantidade && !c.distanciaValida
 
-  const o = el("option", "", c);
+        ? " + desloc."
 
-  o.value = c;
+        : ""
+    );
 
-  $("categoria").append(o);
+}
+
+$("km").addEventListener("input", () => {
+
+  renderResumo();
+
+  salvarCarrinho();
 
 });
 
-// =========================================
-// MASCARA AUTOMATICA DE TELEFONE
-// =========================================
+// 16 - MASCARA DE TELEFONE
 
 $("telefone").addEventListener("input", () => {
 
-  const n = $("telefone").value
+  const numero = $("telefone").value
 
     .replace(/\D/g, "")
 
     .slice(0, 11);
 
-  $("telefone").value =
+  if (numero.length <= 2) {
 
-    n.length <= 2
+    $("telefone").value = numero;
 
-      ? n
+  } else if (numero.length <= 6) {
 
-      : n.length <= 6
+    $("telefone").value =
 
-        ? `(${n.slice(0, 2)}) ${n.slice(2)}`
+      "(" + numero.slice(0, 2) + ") " +
 
-        : `(${n.slice(0, 2)}) ${n.slice(
-            2,
-            n.length === 11 ? 7 : 6
-          )}-${n.slice(
-            n.length === 11 ? 7 : 6
-          )}`;
+      numero.slice(2);
+
+  } else {
+
+    const corte = numero.length === 11 ? 7 : 6;
+
+    $("telefone").value =
+
+      "(" + numero.slice(0, 2) + ") " +
+
+      numero.slice(2, corte) +
+
+      "-" + numero.slice(corte);
+
+  }
 
   $("telefone").setCustomValidity("");
 
 });
 
-// =========================================
-// GERADOR DE PROTOCOLO
-// =========================================
+// 17 - CONTADOR DE CARACTERES
 
-function protocolo() {
+function atualizarContador() {
 
-  const data = new Date();
+  $("contador").textContent =
 
-  const dia = [
+    $("descricao").value.length +
 
-    data.getFullYear(),
+    " / 1000 caracteres";
+
+}
+
+$("descricao").addEventListener(
+  "input",
+  atualizarContador
+);
+
+// 18 - DATA DE PREFERENCIA
+
+function dataLocal() {
+
+  const agora = new Date();
+
+  return [
+
+    agora.getFullYear(),
 
     String(
-      data.getMonth() + 1
+      agora.getMonth() + 1
     ).padStart(2, "0"),
 
     String(
-      data.getDate()
+      agora.getDate()
     ).padStart(2, "0")
 
-  ].join("");
+  ].join("-");
 
-  const id = crypto
+}
+
+$("data").min = dataLocal();
+
+function formatarData(valor) {
+
+  if (!valor) {
+    return "A combinar";
+  }
+
+  const [ano, mes, dia] = valor.split("-");
+
+  return dia + "/" + mes + "/" + ano;
+
+}
+
+// 19 - GERADOR DE PROTOCOLO
+
+function gerarProtocolo() {
+
+  const data = dataLocal().replace(/-/g, "");
+
+  const codigo = window.crypto
 
     .getRandomValues(new Uint32Array(1))[0]
 
@@ -782,68 +1267,95 @@ function protocolo() {
 
     .padStart(8, "0");
 
-  return `ACT-${dia}-${id}`;
+  return "ACT-" + data + "-" + codigo;
 
 }
 
-// =========================================
-// FORMULARIO DE ATENDIMENTO
-// =========================================
+// 20 - GERAR SOLICITACAO
 
-$("formulario").addEventListener("submit", e => {
+$("formulario").addEventListener("submit", evento => {
 
-  e.preventDefault();
+  evento.preventDefault();
 
   $("erro").textContent = "";
+
+  const valor = id => $(id).value.trim();
 
   if (!carrinho.size) {
 
     $("erro").textContent =
-      "Adicione pelo menos um serviço ao carrinho.";
+
+      "Selecione pelo menos um serviço.";
 
     return;
 
   }
-
-  if (itens().some(s => !compat(s))) {
-
-    $("erro").textContent =
-      "Revise o tipo de atendimento.";
-
-    return;
-
-  }
-
-  const val = id => $(id).value.trim();
 
   if (
 
-    ["nome", "bairro", "cidade", "descricao"]
+    ["nome", "telefone", "cidade", "bairro", "descricao"]
 
-      .some(id => !val(id))
+      .some(id => !valor(id))
 
   ) {
 
     $("erro").textContent =
+
       "Preencha todos os campos obrigatórios.";
 
     return;
 
   }
 
-  if (
+  const numero = valor("telefone")
 
-    ![10, 11].includes(
-      val("telefone").replace(/\D/g, "").length
-    )
+    .replace(/\D/g, "");
 
-  ) {
+  if (![10, 11].includes(numero.length)) {
 
     $("telefone").setCustomValidity(
-      "Informe um telefone com DDD válido."
+
+      "Informe um telefone válido com DDD."
+
     );
 
     $("telefone").reportValidity();
+
+    return;
+
+  }
+
+  if (!$("consentimento").checked) {
+
+    $("erro").textContent =
+
+      "Autorize o compartilhamento para continuar.";
+
+    return;
+
+  }
+
+  if (
+
+    valor("data") &&
+
+    valor("data") < dataLocal()
+
+  ) {
+
+    $("erro").textContent =
+
+      "Escolha uma data atual ou futura.";
+
+    return;
+
+  }
+
+  if (itensCarrinho().some(s => !compativel(s))) {
+
+    $("erro").textContent =
+
+      "Existem serviços incompatíveis com o atendimento.";
 
     return;
 
@@ -854,70 +1366,88 @@ $("formulario").addEventListener("submit", e => {
   if (!c.distanciaValida) {
 
     $("erro").textContent =
-      "Informe a distância de ida corretamente.";
+
+      "Informe corretamente a distância de ida.";
 
     return;
 
   }
 
-  // MONTAR ORCAMENTO
+  if (!protocoloAtual) {
+
+    protocoloAtual = gerarProtocolo();
+
+  }
 
   const linhas = [
 
-    "AC TECH — " +
+    "ORÇAMENTO ESTIMADO — AC TECH",
 
-    (
-      CONFIG.precosAprovados
+    "Protocolo: " + protocoloAtual,
 
-        ? "ORÇAMENTO ESTIMADO"
-
-        : "SIMULAÇÃO DE ORÇAMENTO — PREÇOS PROVISÓRIOS"
-    ),
-
-    "Protocolo: " + protocolo(),
-
-    "Data: " + new Date().toLocaleString("pt-BR"),
+    "Emissão: " +
+      new Date().toLocaleString("pt-BR"),
 
     "",
 
     "DADOS DO CLIENTE",
 
-    "Nome: " + val("nome"),
+    "Nome: " + valor("nome"),
 
-    "WhatsApp: " + val("telefone"),
+    "WhatsApp: " + valor("telefone"),
 
-    "Local: " + val("bairro") + " — " + val("cidade"),
+    "Cidade: " + valor("cidade"),
 
-    "Atendimento: " + val("tipo"),
-
-    "Horário: " + val("horario"),
-
-    "Pagamento preferido: " + val("pagamento"),
+    "Bairro: " + valor("bairro"),
 
     "",
 
-    "SERVIÇOS",
+    "ATENDIMENTO",
 
-    ...itens().map(s =>
+    "Tipo: " + valor("tipo"),
 
-      `${s.qtd} × ${s.nome}: ${
-        s.inicial ? "a partir de " : ""
-      }${moeda(s.preco * s.qtd)}`
+    "Data pretendida: " +
+      formatarData(valor("data")),
+
+    "Horário: " + valor("horario"),
+
+    "Pagamento: " + valor("pagamento"),
+
+    "",
+
+    "SERVIÇOS SOLICITADOS",
+
+    ...itensCarrinho().map(s =>
+
+      s.qtd + " × " +
+
+      s.nome + " — " +
+
+      (s.inicial ? "a partir de " : "") +
+
+      moeda(s.preco * s.qtd)
 
     ),
 
     "",
 
+    "RESUMO FINANCEIRO",
+
     "Subtotal: " + moeda(c.subtotal),
 
-    "Complemento do mínimo: " + moeda(c.minimo),
+    "Complemento do mínimo: " +
+      moeda(c.complemento),
 
     "Mão de obra: " + moeda(c.mao),
 
     "Distância total: " +
       c.distancia.toLocaleString("pt-BR") + " km",
 
-    "Deslocamento: " + moeda(c.taxa),
+    "Taxa por km: " + moeda(CONFIG.valorKm),
+
+    "Deslocamento: " + moeda(c.deslocamento),
+
+    "",
 
     "TOTAL ESTIMADO: " + moeda(c.total),
 
@@ -925,25 +1455,33 @@ $("formulario").addEventListener("submit", e => {
 
     "DESCRIÇÃO",
 
-    val("descricao"),
+    valor("descricao"),
 
     "",
 
-    "Peças, materiais e extras não inclusos.",
+    "OBSERVAÇÕES",
 
-    "Valores, distância e agendamento sujeitos à confirmação.",
+    "Peças e materiais não inclusos.",
 
-    "Instagram: @ac_tech.info"
+    "Valores e distância sujeitos à confirmação.",
+
+    "A solicitação não confirma o agendamento.",
+
+    "",
+
+    "AC TECH",
+
+    "Redes • Manutenção • Tecnologia",
+
+    "Instagram: @" + CONFIG.instagram
 
   ];
 
-  mensagem = linhas.join("\n");
+  mensagemAtual = linhas.join("\n");
 
-  textoImpressao = mensagem;
+  $("previa").textContent = mensagemAtual;
 
-  $("previa").textContent = mensagem;
-
-  $("papel").textContent = textoImpressao;
+  $("textoImpressao").textContent = mensagemAtual;
 
   $("feedback").textContent = "";
 
@@ -951,32 +1489,49 @@ $("formulario").addEventListener("submit", e => {
 
 });
 
-// =========================================
-// FECHAR ORCAMENTO
-// =========================================
+// GERAR NOVO PROTOCOLO APOS ALTERACAO
 
-$("fechar").addEventListener(
-  "click",
-  () => $("modal").close()
-);
+$("formulario").addEventListener("input", () => {
 
-// =========================================
-// ENVIAR ORCAMENTO PELO WHATSAPP
-// =========================================
+  protocoloAtual = "";
+
+});
+
+$("formulario").addEventListener("change", () => {
+
+  protocoloAtual = "";
+
+});
+
+// 21 - FECHAR PREVIA
+
+$("fechar").addEventListener("click", () => {
+
+  $("modal").close();
+
+});
+
+// 22 - ENVIAR WHATSAPP
 
 $("enviar").addEventListener("click", () => {
 
-  if (!CONFIG.precosAprovados) {
-
+  if (!mensagemAtual) {
     return;
-
   }
+
+  const link =
+
+    "https://wa.me/" +
+
+    CONFIG.whatsapp +
+
+    "?text=" +
+
+    encodeURIComponent(mensagemAtual);
 
   window.open(
 
-    `https://wa.me/${CONFIG.whatsapp}?text=${
-      encodeURIComponent(mensagem)
-    }`,
+    link,
 
     "_blank",
 
@@ -985,54 +1540,87 @@ $("enviar").addEventListener("click", () => {
   );
 
   $("feedback").textContent =
-    "Confirme o envio dentro do WhatsApp.";
+
+    "Confirme o envio da mensagem no WhatsApp.";
 
 });
 
-// =========================================
-// COPIAR ORCAMENTO
-// =========================================
+// 23 - COPIAR ORCAMENTO
 
 $("copiar").addEventListener("click", async () => {
 
+  if (!mensagemAtual) {
+    return;
+  }
+
   try {
 
-    await navigator.clipboard.writeText(mensagem);
+    await navigator.clipboard.writeText(
+      mensagemAtual
+    );
 
     $("feedback").textContent =
-      "Orçamento copiado.";
 
-  } catch {
+      "✓ Orçamento copiado com sucesso.";
+
+  } catch (erro) {
 
     $("feedback").textContent =
-      "Selecione e copie o texto manualmente.";
+
+      "Selecione o texto da prévia e copie manualmente.";
 
   }
 
 });
 
-// =========================================
-// IMPRIMIR / SALVAR PDF
-// =========================================
+// 24 - IMPRESSAO E PDF
 
-$("imprimir").addEventListener(
-  "click",
-  () => window.print()
-);
+$("imprimir").addEventListener("click", () => {
 
-// =========================================
-// MODO CLARO E ESCURO
-// =========================================
+  if (!mensagemAtual) {
+    return;
+  }
 
-function tema(escuro) {
+  $("modal").close();
+
+  try {
+
+    window.print();
+
+  } finally {
+
+    if (!$("modal").open) {
+
+      $("modal").showModal();
+
+    }
+
+  }
+
+});
+
+// 25 - MODO CLARO E ESCURO
+
+function aplicarTema(escuro) {
 
   document.body.classList.toggle(
     "dark",
     escuro
   );
 
-  $("tema").textContent =
-    escuro ? "☀" : "☾";
+  $("tema").textContent = escuro ? "☀" : "☾";
+
+  $("tema").setAttribute(
+
+    "aria-label",
+
+    escuro
+
+      ? "Ativar modo claro"
+
+      : "Ativar modo escuro"
+
+  );
 
   $("tema").setAttribute(
     "aria-pressed",
@@ -1041,34 +1629,29 @@ function tema(escuro) {
 
 }
 
-let salvo;
+let temaSalvo = null;
 
 try {
 
-  salvo = localStorage.getItem(
-    "ac-tech-tema"
-  );
+  temaSalvo = localStorage.getItem("ac-tech-tema");
 
-} catch {}
+} catch (erro) {
 
-tema(
+  console.warn("Preferência de tema indisponível.");
 
-  salvo
+}
 
-    ? salvo === "dark"
+// MODO ESCURO COMO PADRAO
 
-    : matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches
-
-);
+aplicarTema(temaSalvo !== "light");
 
 $("tema").addEventListener("click", () => {
 
   const escuro =
+
     !document.body.classList.contains("dark");
 
-  tema(escuro);
+  aplicarTema(escuro);
 
   try {
 
@@ -1080,51 +1663,71 @@ $("tema").addEventListener("click", () => {
 
     );
 
-  } catch {}
+  } catch (erro) {
+
+    console.warn("Não foi possível salvar o tema.");
+
+  }
 
 });
 
-// =========================================
-// MENU RESPONSIVO
-// =========================================
+// 26 - MENU RESPONSIVO
 
 function fecharMenu() {
 
   $("menu").classList.remove("open");
+
+  $("menuBtn").textContent = "☰";
 
   $("menuBtn").setAttribute(
     "aria-expanded",
     "false"
   );
 
+  $("menuBtn").setAttribute(
+    "aria-label",
+    "Abrir menu"
+  );
+
 }
 
 $("menuBtn").addEventListener("click", () => {
+
+  const aberto =
+
+    $("menu").classList.toggle("open");
+
+  $("menuBtn").textContent =
+
+    aberto ? "✕" : "☰";
 
   $("menuBtn").setAttribute(
 
     "aria-expanded",
 
-    String(
-      $("menu").classList.toggle("open")
-    )
+    String(aberto)
+
+  );
+
+  $("menuBtn").setAttribute(
+
+    "aria-label",
+
+    aberto ? "Fechar menu" : "Abrir menu"
 
   );
 
 });
 
-$("menu").querySelectorAll("a").forEach(a => {
+$("menu").querySelectorAll("a").forEach(link => {
 
-  a.addEventListener(
-    "click",
-    fecharMenu
-  );
+  link.addEventListener("click", fecharMenu);
 
 });
 
-document.addEventListener("keydown", e => {
+document.addEventListener("keydown", evento => {
 
-  if (e.key === "Escape") {
+  if (evento.key === "Escape") {
 
     fecharMenu();
 
@@ -1132,35 +1735,63 @@ document.addEventListener("keydown", e => {
 
 });
 
-// =========================================
-// INICIALIZACAO DO SISTEMA
-// =========================================
+// 27 - VOLTAR AO TOPO
 
-$("ano").textContent =
-  new Date().getFullYear();
+function atualizarBotaoTopo() {
 
-$("regraKm").textContent =
-
-  `Deslocamento: ${moeda(CONFIG.valorKm)} por km percorrido (ida + volta). Mínimo de mão de obra: ${moeda(CONFIG.minimo)} por atendimento.`;
-
-$("avisoPrecos").hidden =
-  CONFIG.precosAprovados;
-
-$("enviar").disabled =
-  !CONFIG.precosAprovados;
-
-if (!CONFIG.precosAprovados) {
-
-  $("enviar").textContent =
-    "Envio liberado após aprovação dos preços";
+  $("voltarTopo").hidden = window.scrollY < 450;
 
 }
 
+window.addEventListener(
+
+  "scroll",
+
+  atualizarBotaoTopo,
+
+  { passive: true }
+
+);
+
+$("voltarTopo").addEventListener("click", () => {
+
+  const reduzirMovimento = window.matchMedia(
+
+    "(prefers-reduced-motion: reduce)"
+
+  ).matches;
+
+  window.scrollTo({
+
+    top: 0,
+
+    behavior: reduzirMovimento ? "auto" : "smooth"
+
+  });
+
+});
+
+// 28 - INICIALIZAR SISTEMA
+
+$("ano").textContent =
+
+  new Date().getFullYear();
+
+carregarCarrinho();
+
+renderCategorias();
+
 renderCatalogo();
+
+renderPacotes();
 
 atualizarTipo();
 
-/* =========================================
-   AC TECH 4.0 PRO
+atualizarContador();
+
+atualizarBotaoTopo();
+
+/* ==========================================
+   AC TECH 4.2 PRO
    FIM DO CODIGO OFICIAL
-========================================= */
+========================================== */
