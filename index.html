@@ -1,31 +1,474 @@
 
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="AC TECH — manutenção de computadores e redes residenciais em Natal/RN. Simule seu orçamento.">
 <title>AC TECH | Orçamento e atendimento</title>
-<meta name="theme-color" content="#060b14"><link rel="stylesheet" href="style.css?v=4"><script src="script.js?v=4" defer></script>
+<meta name="theme-color" content="#060b14">
+<link rel="stylesheet" href="style.css?v=4">
+<script src="script.js?v=4" defer></script>
 </head>
+
 <body>
-<header><div class="wrap nav"><a class="brand" href="#inicio"><span class="logo">AC</span><span>AC TECH<small>Redes • Manutenção • Tecnologia</small></span></a><button id="menuBtn" class="outline menu-btn" aria-expanded="false" aria-controls="menu" type="button">☰ Menu</button><nav id="menu"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#orcamento">Orçamento <span id="navCount" class="nav-count">0</span></a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a></nav><button id="tema" class="outline" type="button" aria-label="Alternar tema">◐</button></div></header>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">
+      <span class="logo">AC</span>
+      <span>AC TECH
+        <small>Redes • Manutenção • Tecnologia</small>
+      </span>
+    </a>
+
+    <button id="menuBtn" class="outline menu-btn"
+      aria-expanded="false" aria-controls="menu"
+      type="button">☰ Menu</button>
+
+    <nav id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#orcamento">Orçamento
+        <span id="navCount" class="nav-count">0</span>
+      </a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+
+    <button id="tema" class="outline" type="button"
+      aria-label="Alternar tema">◐</button>
+  </div>
+</header>
+
 <main>
-<section class="hero" id="inicio"><div class="wrap hero-grid"><div><span class="eyebrow">TECNOLOGIA RESIDENCIAL • NATAL/RN</span><h1>Tecnologia que<br>simplifica <em>sua vida.</em></h1><p>Computadores, redes e Wi-Fi com atendimento residencial. Monte seu orçamento online, sem surpresas.</p><div class="actions"><a class="btn" href="#servicos">Montar orçamento</a><a class="outline" href="https://www.instagram.com/ac_tech.info/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div><div class="hero-card"><div class="hero-top"><span>AC / TECH</span><span class="live-dot">NATAL · RN</span></div><svg class="tech-art" viewBox="0 0 380 230" fill="none" aria-hidden="true"><defs><linearGradient id="screen" x2="1" y2="1"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#0c1b35"/></linearGradient></defs><g stroke="#60a5fa" stroke-opacity=".3"><path d="M15 45h65l30 30M365 35h-65l-30 35M15 180h65l30-30M365 180h-65l-30-30"/><circle cx="15" cy="45" r="4"/><circle cx="365" cy="35" r="4"/><circle cx="15" cy="180" r="4"/><circle cx="365" cy="180" r="4"/></g><rect x="85" y="35" width="210" height="140" rx="12" fill="#101d35" stroke="#7cb9ff" stroke-width="2"/><rect x="95" y="45" width="190" height="120" rx="6" fill="url(#screen)"/><path d="M158 175v19h64v-19M142 195h96" stroke="#7cb9ff" stroke-width="5" stroke-linecap="round"/><path d="M139 91q51-43 102 0M155 109q35-30 70 0M173 127q17-15 34 0" stroke="#b9e4ff" stroke-width="6" stroke-linecap="round"/><circle cx="190" cy="143" r="5" fill="#b9e4ff"/></svg><div class="hero-bottom"><div><strong>Conecte. Cuide. Evolua.</strong><small>Redes • Manutenção • Tecnologia</small></div><span class="hero-mark">AC</span></div></div></div></section>
-<section class="trust-strip" aria-label="Diferenciais"><div class="wrap trust-grid"><div><strong>01</strong><span>Preços transparentes<small>Confira antes de contratar</small></span></div><div><strong>02</strong><span>Atendimento residencial<small>Mediante agendamento</small></span></div><div><strong>03</strong><span>Orçamento online<small>Direto pelo WhatsApp</small></span></div></div></section><div id="avisoPrecos" class="notice" hidden>Catálogo em configuração: valores ainda não aprovados. Simulação ilustrativa.</div>
-<section class="section wrap" id="servicos"><span class="eyebrow">CATÁLOGO DIGITAL</span><h2>Escolha seus serviços</h2><p class="muted">Valores de mão de obra. Peças e materiais não inclusos.</p><div class="filters"><label for="busca">Buscar serviço</label><input id="busca" type="search" placeholder="Ex.: Wi-Fi, formatação"><label for="categoria">Categoria</label><select id="categoria"><option value="">Todas</option></select></div><div id="catalogo" class="cards"></div></section>
-<section class="section alternate" id="orcamento"><div class="wrap"><span class="eyebrow">CENTRAL DE ORÇAMENTOS</span><h2>Monte seu atendimento</h2><p class="muted">Selecione os serviços, informe a distância e confira o total estimado.</p><div class="budget-grid"><div><div class="panel"><h3>01 · Serviços selecionados</h3><div id="carrinho"></div><button type="button" id="limpar" class="outline">Limpar carrinho</button></div><form id="formulario" class="panel"><h3>02 · Dados e deslocamento</h3><div class="fields"><label>Nome completo *<input id="nome" required maxlength="100" autocomplete="name"></label><label>WhatsApp *<input id="telefone" required type="tel" maxlength="15" autocomplete="tel-national" placeholder="(84) 99999-9999"></label><label>Cidade *<input id="cidade" required value="Natal" maxlength="80"></label><label>Bairro *<input id="bairro" required maxlength="80"></label><label>Atendimento<select id="tipo"><option value="presencial">Presencial</option><option value="remoto">Remoto (sujeito à disponibilidade)</option></select></label><label id="campoKm">Distância de ida (km) *<input id="km" type="number" min="0" max="500" step="0.1" placeholder="Ex.: 5" required></label><label class="full">Forma de pagamento preferida<select id="pagamento"><option>A combinar</option><option>Pix</option><option>Dinheiro</option><option>Cartão (consultar disponibilidade)</option></select></label><label class="full">Horário de preferência<select id="horario"><option>A combinar</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Final de semana</option></select></label><label class="full">Descrição do serviço *<textarea id="descricao" required maxlength="1000" rows="4" placeholder="Descreva sua necessidade. Não informe senhas."></textarea></label></div><p id="regraKm" class="muted"></p><label class="consent"><input type="checkbox" id="consentimento" required> Concordo em compartilhar estes dados pelo WhatsApp para solicitar atendimento.</label><button class="btn wide" type="submit">Conferir solicitação</button><p id="erro" role="alert"></p></form></div><aside class="panel summary"><h3>Resumo do orçamento</h3><div id="resumo" aria-live="polite"></div><p class="muted">Estimativa sujeita à confirmação da AC TECH. Não inclui peças, materiais ou serviços extras.</p><a class="btn wide" href="#formulario">Preencher dados</a></aside></div></div></section>
-<section class="section wrap" id="sobre"><span class="eyebrow">SOBRE NÓS</span><h2>Conheça a AC TECH</h2><p>Atendimento residencial em informática, manutenção de computadores, redes e Wi-Fi em Natal/RN. Escolha o serviço, confira a estimativa e combine o atendimento após aprovação do orçamento.</p><div class="actions"><a class="btn" href="https://wa.me/5584994192821" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="outline" href="https://www.instagram.com/ac_tech.info/" target="_blank" rel="noopener noreferrer">@ac_tech.info</a></div></section>
-<section class="section alternate" id="faq"><div class="wrap"><h2>Perguntas frequentes</h2><details><summary>Como é calculado o deslocamento?</summary><p>Informe a distância rodoviária de ida a partir do ponto de saída combinado com a AC TECH. A estimativa considera ida e volta. A distância será conferida antes do atendimento.</p></details><details><summary>O mínimo de mão de obra é cobrado por serviço?</summary><p>Não. O mínimo de R$ 50 é aplicado ao subtotal de mão de obra do atendimento inteiro.</p></details><details><summary>As peças estão inclusas?</summary><p>Não. Peças, materiais e necessidades adicionais serão informados antes da execução.</p></details><details><summary>O envio confirma o agendamento?</summary><p>Não. A AC TECH confirmará disponibilidade, preço e horário pelo WhatsApp.</p></details></div></section>
-</main><footer><div class="wrap"><strong>AC TECH</strong><p>Redes • Manutenção • Tecnologia — Natal/RN</p><a href="https://www.instagram.com/ac_tech.info/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://wa.me/5584994192821" target="_blank" rel="noopener noreferrer">WhatsApp</a><p>© <span id="ano"></span> AC TECH</p></div></footer>
-<div class="floating"><a href="https://www.instagram.com/ac_tech.info/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/5584994192821" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
-<dialog id="modal"><div class="modal-head"><h2>Conferir orçamento</h2><button id="fechar" type="button" class="outline" aria-label="Fechar">✕</button></div><pre id="previa"></pre><div class="actions no-print"><button id="enviar" class="btn" type="button">Enviar pelo WhatsApp</button><button id="copiar" class="outline" type="button">Copiar</button><button id="imprimir" class="outline" type="button">Imprimir / PDF</button></div><p id="feedback" role="status"></p></dialog><div id="papel" aria-hidden="true"></div>
-</body></html>
 
+<!-- PAGINA INICIAL -->
 
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">
+        TECNOLOGIA RESIDENCIAL • NATAL/RN
+      </span>
 
+      <h1>Tecnologia que<br>simplifica <em>sua vida.</em></h1>
 
+      <p>
+        Computadores, redes e Wi-Fi com atendimento
+        residencial. Monte seu orçamento online,
+        sem surpresas.
+      </p>
+
+      <div class="actions">
+        <a class="btn" href="#servicos">
+          Montar orçamento
+        </a>
+
+        <a class="outline"
+          href="https://www.instagram.com/ac_tech.info/"
+          target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-top">
+        <span>AC / TECH</span>
+        <span class="live-dot">NATAL · RN</span>
+      </div>
+
+      <svg class="tech-art" viewBox="0 0 380 230"
+        fill="none" aria-hidden="true">
+
+        <defs>
+          <linearGradient id="screen" x2="1" y2="1">
+            <stop stop-color="#2563eb"/>
+            <stop offset="1" stop-color="#0c1b35"/>
+          </linearGradient>
+        </defs>
+
+        <g stroke="#60a5fa" stroke-opacity=".3">
+          <path d="M15 45h65l30 30M365 35h-65l-30 35M15 180h65l30-30M365 180h-65l-30-30"/>
+          <circle cx="15" cy="45" r="4"/>
+          <circle cx="365" cy="35" r="4"/>
+          <circle cx="15" cy="180" r="4"/>
+          <circle cx="365" cy="180" r="4"/>
+        </g>
+
+        <rect x="85" y="35" width="210" height="140"
+          rx="12" fill="#101d35"
+          stroke="#7cb9ff" stroke-width="2"/>
+
+        <rect x="95" y="45" width="190" height="120"
+          rx="6" fill="url(#screen)"/>
+
+        <path d="M158 175v19h64v-19M142 195h96"
+          stroke="#7cb9ff" stroke-width="5"
+          stroke-linecap="round"/>
+
+        <path d="M139 91q51-43 102 0M155 109q35-30 70 0M173 127q17-15 34 0"
+          stroke="#b9e4ff" stroke-width="6"
+          stroke-linecap="round"/>
+
+        <circle cx="190" cy="143" r="5"
+          fill="#b9e4ff"/>
+      </svg>
+
+      <div class="hero-bottom">
+        <div>
+          <strong>Conecte. Cuide. Evolua.</strong>
+          <small>Redes • Manutenção • Tecnologia</small>
+        </div>
+        <span class="hero-mark">AC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+
+<section class="trust-strip" aria-label="Diferenciais">
+  <div class="wrap trust-grid">
+
+    <div>
+      <strong>01</strong>
+      <span>Preços transparentes
+        <small>Confira antes de contratar</small>
+      </span>
+    </div>
+
+    <div>
+      <strong>02</strong>
+      <span>Atendimento residencial
+        <small>Mediante agendamento</small>
+      </span>
+    </div>
+
+    <div>
+      <strong>03</strong>
+      <span>Orçamento online
+        <small>Direto pelo WhatsApp</small>
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<div id="avisoPrecos" class="notice" hidden>
+  Catálogo em configuração: valores ainda não aprovados.
+  Simulação ilustrativa.
+</div>
+
+<!-- CATALOGO -->
+
+<section class="section wrap" id="servicos">
+
+  <span class="eyebrow">CATÁLOGO DIGITAL</span>
+  <h2>Escolha seus serviços</h2>
+
+  <p class="muted">
+    Valores de mão de obra.
+    Peças e materiais não inclusos.
+  </p>
+
+  <div class="filters">
+    <label for="busca">Buscar serviço</label>
+    <input id="busca" type="search"
+      placeholder="Ex.: Wi-Fi, formatação">
+
+    <label for="categoria">Categoria</label>
+    <select id="categoria">
+      <option value="">Todas</option>
+    </select>
+  </div>
+
+  <div id="catalogo" class="cards"></div>
+
+</section>
+
+<!-- CENTRAL DE ORCAMENTOS -->
+
+<section class="section alternate" id="orcamento">
+  <div class="wrap">
+
+    <span class="eyebrow">CENTRAL DE ORÇAMENTOS</span>
+    <h2>Monte seu atendimento</h2>
+
+    <p class="muted">
+      Selecione os serviços, informe a distância
+      e confira o total estimado.
+    </p>
+
+    <div class="budget-grid">
+
+      <div>
+
+        <div class="panel">
+          <h3>01 · Serviços selecionados</h3>
+          <div id="carrinho"></div>
+          <button type="button" id="limpar" class="outline">
+            Limpar carrinho
+          </button>
+        </div>
+
+        <form id="formulario" class="panel">
+
+          <h3>02 · Dados e deslocamento</h3>
+
+          <div class="fields">
+
+            <label>Nome completo *
+              <input id="nome" required maxlength="100"
+                autocomplete="name">
+            </label>
+
+            <label>WhatsApp *
+              <input id="telefone" required type="tel"
+                maxlength="15" autocomplete="tel-national"
+                placeholder="(84) 99999-9999">
+            </label>
+
+            <label>Cidade *
+              <input id="cidade" required value="Natal"
+                maxlength="80">
+            </label>
+
+            <label>Bairro *
+              <input id="bairro" required maxlength="80">
+            </label>
+
+            <label>Atendimento
+              <select id="tipo">
+                <option value="presencial">Presencial</option>
+                <option value="remoto">
+                  Remoto (sujeito à disponibilidade)
+                </option>
+              </select>
+            </label>
+
+            <label id="campoKm">Distância de ida (km) *
+              <input id="km" type="number" min="0"
+                max="500" step="0.1"
+                placeholder="Ex.: 5" required>
+            </label>
+
+            <label class="full">Forma de pagamento preferida
+              <select id="pagamento">
+                <option>A combinar</option>
+                <option>Pix</option>
+                <option>Dinheiro</option>
+                <option>Cartão (consultar disponibilidade)</option>
+              </select>
+            </label>
+
+            <label class="full">Horário de preferência
+              <select id="horario">
+                <option>A combinar</option>
+                <option>Manhã</option>
+                <option>Tarde</option>
+                <option>Noite</option>
+                <option>Final de semana</option>
+              </select>
+            </label>
+
+            <label class="full">Descrição do serviço *
+              <textarea id="descricao" required
+                maxlength="1000" rows="4"
+                placeholder="Descreva sua necessidade. Não informe senhas."></textarea>
+            </label>
+
+          </div>
+
+          <p id="regraKm" class="muted"></p>
+
+          <label class="consent">
+            <input type="checkbox" id="consentimento" required>
+            Concordo em compartilhar estes dados pelo
+            WhatsApp para solicitar atendimento.
+          </label>
+
+          <button class="btn wide" type="submit">
+            Conferir solicitação
+          </button>
+
+          <p id="erro" role="alert"></p>
+
+        </form>
+
+      </div>
+
+      <aside class="panel summary">
+
+        <h3>Resumo do orçamento</h3>
+
+        <div id="resumo" aria-live="polite"></div>
+
+        <p class="muted">
+          Estimativa sujeita à confirmação da AC TECH.
+          Não inclui peças, materiais ou serviços extras.
+        </p>
+
+        <a class="btn wide" href="#formulario">
+          Preencher dados
+        </a>
+
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE A EMPRESA -->
+
+<section class="section wrap" id="sobre">
+
+  <span class="eyebrow">SOBRE NÓS</span>
+  <h2>Conheça a AC TECH</h2>
+
+  <p>
+    Atendimento residencial em informática, manutenção
+    de computadores, redes e Wi-Fi em Natal/RN.
+    Escolha o serviço, confira a estimativa e combine
+    o atendimento após aprovação do orçamento.
+  </p>
+
+  <div class="actions">
+
+    <a class="btn" href="https://wa.me/5584994192821"
+      target="_blank" rel="noopener noreferrer">
+      WhatsApp
+    </a>
+
+    <a class="outline"
+      href="https://www.instagram.com/ac_tech.info/"
+      target="_blank" rel="noopener noreferrer">
+      @ac_tech.info
+    </a>
+
+  </div>
+
+</section>
+
+<!-- PERGUNTAS FREQUENTES -->
+
+<section class="section alternate" id="faq">
+  <div class="wrap">
+
+    <h2>Perguntas frequentes</h2>
+
+    <details>
+      <summary>Como é calculado o deslocamento?</summary>
+      <p>
+        Informe a distância rodoviária de ida a partir
+        do ponto de saída combinado com a AC TECH.
+        A estimativa considera ida e volta.
+        A distância será conferida antes do atendimento.
+      </p>
+    </details>
+
+    <details>
+      <summary>O mínimo de mão de obra é cobrado por serviço?</summary>
+      <p>
+        Não. O mínimo de R$ 50 é aplicado ao subtotal
+        de mão de obra do atendimento inteiro.
+      </p>
+    </details>
+
+    <details>
+      <summary>As peças estão inclusas?</summary>
+      <p>
+        Não. Peças, materiais e necessidades adicionais
+        serão informados antes da execução.
+      </p>
+    </details>
+
+    <details>
+      <summary>O envio confirma o agendamento?</summary>
+      <p>
+        Não. A AC TECH confirmará disponibilidade,
+        preço e horário pelo WhatsApp.
+      </p>
+    </details>
+
+  </div>
+</section>
+
+</main>
+
+<!-- RODAPE -->
+
+<footer>
+  <div class="wrap">
+    <strong>AC TECH</strong>
+    <p>Redes • Manutenção • Tecnologia — Natal/RN</p>
+
+    <a href="https://www.instagram.com/ac_tech.info/"
+      target="_blank" rel="noopener noreferrer">
+      Instagram
+    </a>
+
+    ·
+
+    <a href="https://wa.me/5584994192821"
+      target="_blank" rel="noopener noreferrer">
+      WhatsApp
+    </a>
+
+    <p>© <span id="ano"></span> AC TECH</p>
+  </div>
+</footer>
+
+<!-- REDES SOCIAIS FLUTUANTES -->
+
+<div class="floating">
+
+  <a href="https://www.instagram.com/ac_tech.info/"
+    target="_blank" rel="noopener noreferrer">
+    Instagram
+  </a>
+
+  <a href="https://wa.me/5584994192821"
+    target="_blank" rel="noopener noreferrer">
+    WhatsApp
+  </a>
+
+</div>
+
+<!-- PREVIA DO ORCAMENTO -->
+
+<dialog id="modal">
+
+  <div class="modal-head">
+    <h2>Conferir orçamento</h2>
+    <button id="fechar" type="button" class="outline"
+      aria-label="Fechar">✕</button>
+  </div>
+
+  <pre id="previa"></pre>
+
+  <div class="actions no-print">
+
+    <button id="enviar" class="btn" type="button">
+      Enviar pelo WhatsApp
+    </button>
+
+    <button id="copiar" class="outline" type="button">
+      Copiar
+    </button>
+
+    <button id="imprimir" class="outline" type="button">
+      Imprimir / PDF
+    </button>
+
+  </div>
+
+  <p id="feedback" role="status"></p>
+
+</dialog>
+
+<div id="papel" aria-hidden="true"></div>
+
+</body>
+</html>
