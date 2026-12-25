@@ -1337,3 +1337,58 @@ pre {
 }
 
 /* FIM DO CODIGO CSS */
+/* AC TECH 5.0 — Professional Edition */
+:root { --shadow: 0 10px 36px rgba(15,39,80,.06); }
+body.dark { --bg:#090f1b; --surface:#0d1626; --card:#121f33; --border:#293950; --blue:#8ebdff; }
+body { font-family: "Segoe UI", Arial,sans-serif; }
+.header { background:#09111f; }
+.navigation { min-height:76px; }
+.hero { padding:76px 0 70px; background:radial-gradient(ellipse at 80% 25%,#173b78,transparent 60%),linear-gradient(135deg,#080f1b,#101b30); }
+.hero h1 { font-size:clamp(40px,5.1vw,67px); letter-spacing:-.045em; }
+.hero-visual { border-radius:24px; background:radial-gradient(ellipse at 50% 45%,#234e83,#0d1c32 75%); }
+.hero-checks span { border:1px solid #4b668b; padding:6px 12px; border-radius:6px; }
+.btn { background:#2159db; border-color:#2159db; box-shadow:none; }
+.btn:hover { background:#1745b7; }
+.section { padding:72px 0; }
+.service { border-radius:15px; border-top:1px solid var(--border); padding:22px; overflow:hidden; }
+.service-symbol { background:#1c55bd26; border:1px solid #568bea45; border-radius:11px; }
+.service h3 { font-size:19px; }
+.service-visual { width:100%; aspect-ratio:3.2/1; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:10px; margin-bottom:18px; color:#dbeafe; background:radial-gradient(ellipse at 70% 15%,#245496,transparent 70%), linear-gradient(125deg,#0b162a,#172b48); }
+.service-visual .service-symbol { margin:0; width:48px; height:48px; color:#dbeafe; background:#ffffff0e; }
+.service[data-category="Redes"] .service-visual { background:radial-gradient(ellipse at 65% 20%,#164b67,transparent 70%),#0b2438; }
+.service[data-category="Hardware"] .service-visual { background:radial-gradient(ellipse at 65% 20%,#314b7c,transparent 70%),#182038; }
+.portfolio-art { height:160px; display:grid; place-items:center; color:#dbeafe; font-size:20px; background:radial-gradient(ellipse at 20% 20%,#2d5ea0,transparent 70%),linear-gradient(135deg,#101c31,#13294b); }
+.portfolio-net { background:radial-gradient(ellipse at 80% 10%,#1b6177,transparent 75%),#11243b; }
+.portfolio-wifi { background:radial-gradient(ellipse at 50% 80%,#325db0,transparent 75%),#11243b; }
+.sort-field { display:flex; gap:12px; align-items:center; margin-top:14px; }
+.sort-field label { margin:0; white-space:nowrap; }
+.sort-field select { max-width:225px; }
+.assistant-panel { display:grid; grid-template-columns:1fr 1.1fr; gap:28px; padding:30px; border-radius:20px; border:1px solid var(--border); background:var(--card); }
+.quick-actions,.inline-fields { display:flex; gap:8px; flex-wrap:wrap; }
+.inline-fields input { flex:1; width:auto; min-width:145px; }
+.assistant-answer { margin-top:16px; border-top:1px solid var(--border); padding-top:14px; }
+.assistant-answer p { margin:0 0 12px; }
+.coupon-area,.portal-panel { margin:20px 0; }
+.coupon-area p { margin:8px 0; font-size:14px; }
+#consultaResultado { margin-top:15px; white-space:pre-wrap; overflow-wrap:anywhere; }
+#codigoGerado { padding:12px; margin-top:14px; border:1px solid var(--border); border-radius:12px; }
+#codigoGerado button { margin-top:8px; }
+.skip-link { position:fixed; left:10px; top:-90px; z-index:2000; padding:12px; background:#fff; color:#111; }
+.skip-link:focus { top:10px; }
+@media(max-width:1100px){ .navigation nav { gap:12px; } .navigation nav a { font-size:12px; } }
+@media(max-width:750px){ .assistant-panel{ grid-template-columns:1fr; padding:20px; } .section{padding:48px 0;} .hero{padding:48px 0;} .hero h1{font-size:clamp(35px,9vw,50px);} }
+@media(max-width:380px){.sort-field{align-items:stretch;flex-direction:column;} .brand small{display:none;} }
+@media print { #textoImpressao { font-size:10pt; line-height:1.35; overflow-wrap:anywhere; } .print-header{border-bottom:3px solid #1d4ed8;} }
+#gestao>section{margin-top:24px}.admin-row{display:grid;grid-template-columns:1fr minmax(90px,140px) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}#pedidos details input,#pedidos details select,#pedidos details textarea{margin-bottom:8px}#pedidos details button{margin:4px}#metricas article{padding:20px}#metricas strong{font-size:30px}@media(max-width:650px){.admin-row{grid-template-columns:1fr auto}.admin-row strong{grid-column:1/-1}}
+@media print {
+  #printDetalhes { color:#14233a; font-size:10pt; line-height:1.4; }
+  #printDetalhes h2 { font-size:18pt; letter-spacing:0; }
+  #printDetalhes p { margin:6px 0; overflow-wrap:anywhere; white-space:pre-wrap; }
+  .print-table { width:100%; border-collapse:collapse; margin:16px 0; font-size:10pt; }
+  .print-table th,.print-table td { border-bottom:1px solid #a9bbd0; padding:8px 5px; text-align:left; }
+  .print-table th { color:#143e87; }
+  .print-table tr { break-inside:avoid; }
+  #printResumo { border:1px solid #becbdf; padding:10px; margin:12px 0; break-inside:avoid; }
+  .print-total { display:block; font-size:14pt; color:#143e87; margin-top:10px; }
+  .print-nota { font-size:9pt; border-top:1px solid #becbdf; padding-top:10px; }
+}
