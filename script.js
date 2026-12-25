@@ -1,135 +1,149 @@
-
 "use strict";
 
 /* ==========================================
-   AC TECH 4.3 PRO - STABILITY EDITION
-   CODIGO OFICIAL JAVASCRIPT
+   AC TECH 5.0.1 - PROFESSIONAL EDITION
+   CÓDIGO OFICIAL JAVASCRIPT
+   VERSÃO GITHUB PAGES
 ========================================== */
+
+window.AC_TECH_SERVER = false;
 
 (function () {
 
-  // 01 - CONFIGURACOES
+  // 01 - CONFIGURAÇÕES
 
   const CONFIG = {
-    empresa: "AC TECH",
     whatsapp: "5584994192821",
-    instagram: "ac_tech.info",
     minimo: 50,
-    valorKm: 3.00,
-    storage: "ac-tech-carrinho-v42"
+    valorKm: 3,
+    storage: "ac-tech-carrinho-v42",
+    tema: "ac-tech-tema"
   };
 
-  // 02 - TABELA OFICIAL DE PRECOS
+  // 02 - CATÁLOGO OFICIAL
 
   const SERVICOS = [
 
     ["diagnostico", "Diagnóstico técnico",
       "Manutenção", 50,
-      "Avaliação inicial do equipamento.", "serviço", false],
+      "Avaliação inicial do equipamento.",
+      "serviço", false],
 
     ["pc", "Limpeza preventiva de computador",
       "Manutenção", 120,
-      "Higienização preventiva do desktop.", "serviço", false],
+      "Higienização preventiva do desktop.",
+      "serviço", false],
 
     ["notebook", "Limpeza preventiva de notebook",
       "Manutenção", 100,
-      "Higienização preventiva do notebook.", "serviço", false],
+      "Higienização preventiva do notebook.",
+      "serviço", false],
 
     ["corretiva", "Manutenção corretiva",
       "Manutenção", 150,
-      "Reparo após avaliação técnica.", "serviço", true],
+      "Reparo após avaliação técnica.",
+      "serviço", true],
 
     ["formatacao", "Formatação e configuração",
       "Software", 80,
-      "Instalação e configuração do sistema.", "serviço", false],
+      "Instalação e configuração do sistema.",
+      "serviço", false],
 
     ["drivers", "Instalação de drivers",
       "Software", 30,
-      "Configuração de drivers compatíveis.", "serviço", false],
+      "Configuração de drivers compatíveis.",
+      "serviço", false],
 
     ["montagem", "Montagem de computador",
       "Hardware", 150,
-      "Montagem dos componentes fornecidos.", "serviço", false],
+      "Montagem dos componentes fornecidos.",
+      "serviço", false],
 
     ["ssd", "Instalação de SSD ou HD",
       "Hardware", 50,
-      "Instalação física do armazenamento.", "unidade", false],
+      "Instalação física do armazenamento.",
+      "unidade", false],
 
     ["ram", "Instalação de memória RAM",
       "Hardware", 15,
-      "Instalação de memória compatível.", "unidade", false],
+      "Instalação de memória compatível.",
+      "unidade", false],
 
     ["fonte", "Substituição de fonte",
       "Hardware", 50,
-      "Troca da fonte de alimentação.", "unidade", false],
+      "Troca da fonte de alimentação.",
+      "unidade", false],
 
     ["impressora", "Configuração de impressora",
       "Suporte", 80,
-      "Instalação e configuração de impressora.", "unidade", false],
+      "Instalação e configuração de impressora.",
+      "unidade", false],
 
     ["roteador", "Configuração de roteador",
       "Redes", 80,
-      "Configuração de rede e Wi-Fi.", "unidade", false],
+      "Configuração de rede e Wi-Fi.",
+      "unidade", false],
 
     ["repetidor", "Configuração de repetidor Wi-Fi",
       "Redes", 50,
-      "Configuração do repetidor de sinal.", "unidade", false],
+      "Configuração do repetidor de sinal.",
+      "unidade", false],
 
     ["apconfig", "Configuração de access point",
       "Redes", 60,
-      "Configuração lógica do equipamento.", "unidade", false],
+      "Configuração lógica do equipamento.",
+      "unidade", false],
 
     ["apinst", "Instalação física de access point",
       "Redes", 100,
-      "Instalação conforme avaliação do local.", "unidade", true],
+      "Instalação conforme avaliação do local.",
+      "unidade", true],
 
     ["rj45", "Crimpagem RJ45",
       "Redes", 10,
-      "Mão de obra por conector.", "conector", false],
+      "Mão de obra por conector.",
+      "conector", false],
 
     ["ponto", "Instalação de ponto de rede",
       "Redes", 80,
-      "Instalação conforme avaliação do cabeamento.", "ponto", true],
+      "Instalação conforme avaliação do cabeamento.",
+      "ponto", true],
 
     ["remoto", "Suporte técnico remoto",
       "Suporte", 50,
-      "Atendimento remoto por hora.", "hora", false],
+      "Atendimento remoto por hora.",
+      "hora", false],
 
     ["presencial", "Suporte técnico presencial",
       "Suporte", 60,
-      "Atendimento presencial por hora.", "hora", false],
+      "Atendimento presencial por hora.",
+      "hora", false],
 
     ["pacotepc", "PC Essencial",
       "Pacotes", 150,
-      "Limpeza de computador + formatação.", "pacote", false],
+      "Limpeza de computador + formatação.",
+      "pacote", false],
 
     ["pacotenote", "Notebook Plus",
       "Pacotes", 170,
-      "Limpeza de notebook + formatação.", "pacote", false],
+      "Limpeza de notebook + formatação.",
+      "pacote", false],
 
     ["pacotewifi", "Wi-Fi Residencial",
       "Pacotes", 95,
-      "Configuração de roteador + repetidor.", "pacote", false],
+      "Configuração de roteador + repetidor.",
+      "pacote", false],
 
     ["pacoteupgrade", "Upgrade Performance",
       "Pacotes", 170,
-      "Instalação de SSD + RAM + formatação.", "pacote", false]
+      "Instalação de SSD + RAM + formatação.",
+      "pacote", false]
 
-  ].map(function (item) {
+  ].map(([id, nome, categoria, preco, descricao, unidade, inicial]) => ({
+    id, nome, categoria, preco, descricao, unidade, inicial
+  }));
 
-    return {
-      id: item[0],
-      nome: item[1],
-      categoria: item[2],
-      preco: item[3],
-      descricao: item[4],
-      unidade: item[5],
-      inicial: item[6]
-    };
-
-  });
-
-  // 03 - COMPOSICAO DOS PACOTES
+  // 03 - COMPOSIÇÃO DOS PACOTES
 
   const PACOTES = {
     pacotepc: ["pc", "formatacao"],
@@ -153,593 +167,572 @@
   let mensagemAtual = "";
   let protocoloAtual = "";
   let timerAviso;
-  let focoAnterior = null;
+  let focoAnterior;
 
-  // 04 - FUNCOES AUXILIARES
+  // 04 - FUNÇÕES AUXILIARES
 
-  function $(id) {
-    return document.getElementById(id);
-  }
+  const $ = id => document.getElementById(id);
 
-  function valor(id) {
-    return $(id).value.trim();
-  }
+  const valor = id => $(id).value.trim();
 
-  function moeda(numero) {
-    return Number(numero).toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL"
-    });
-  }
+  const moeda = n => Number(n).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
 
-  function arredondar(numero) {
-    return Math.round(
-      (numero + Number.EPSILON) * 100
-    ) / 100;
-  }
+  const arred = n =>
+    Math.round((n + Number.EPSILON) * 100) / 100;
 
-  function normalizar(texto) {
-    return String(texto)
+  const normalizar = t =>
+    String(t)
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
-  }
 
-  function buscarServico(id) {
-    return SERVICOS.find(function (s) {
-      return s.id === id;
-    });
-  }
+  const servico = id =>
+    SERVICOS.find(s => s.id === id);
 
-  function criar(tag, classe, texto) {
+  const itens = () =>
+    SERVICOS
+      .filter(s => carrinho.has(s.id))
+      .map(s => ({
+        ...s,
+        qtd: carrinho.get(s.id)
+      }));
 
-    const elemento = document.createElement(tag);
+  function criar(tag, classe = "", texto) {
+
+    const e = document.createElement(tag);
 
     if (classe) {
-      elemento.className = classe;
+      e.className = classe;
     }
 
     if (texto !== undefined) {
-      elemento.textContent = String(texto);
+      e.textContent = String(texto);
     }
 
-    return elemento;
+    return e;
   }
 
-  function criarBotao(texto, classe, acao, id) {
+  function botao(texto, classe, acao, id = "") {
 
     const b = criar("button", classe, texto);
 
     b.type = "button";
-
     b.dataset.acao = acao;
-
-    if (id !== undefined) {
-      b.dataset.id = id;
-    }
+    b.dataset.id = id;
 
     return b;
   }
 
-  function ouvir(id, evento, funcao) {
+  function ouvir(id, evento, fn) {
 
-    const elemento = $(id);
+    const e = $(id);
 
-    if (elemento) {
-      elemento.addEventListener(evento, funcao);
+    if (e) {
+      e.addEventListener(evento, fn);
     }
+
   }
 
-  // 05 - NOTIFICACOES
+  // 05 - NOTIFICAÇÕES
 
-  function notificar(texto) {
+  function avisar(texto) {
 
-    const aviso = $("notificacao");
-
-    if (!aviso) {
-      return;
-    }
-
-    aviso.textContent = texto;
-
-    aviso.hidden = false;
+    $("notificacao").textContent = texto;
+    $("notificacao").hidden = false;
 
     clearTimeout(timerAviso);
 
-    timerAviso = setTimeout(function () {
-      aviso.hidden = true;
+    timerAviso = setTimeout(() => {
+
+      $("notificacao").hidden = true;
+
     }, 2800);
+
   }
 
-  // 06 - SALVAR CARRINHO
+  // 06 - ARMAZENAMENTO LOCAL
 
-  function salvarCarrinho() {
+  function ler(chave) {
 
     try {
-
-      const dados = {
-        itens: Array.from(carrinho.entries()),
-        tipo: $("tipo").value,
-        km: $("km").value
-      };
-
-      localStorage.setItem(
-        CONFIG.storage,
-        JSON.stringify(dados)
-      );
-
-    } catch (erro) {
-
-      console.warn(
-        "Não foi possível salvar o carrinho.",
-        erro
-      );
+      return localStorage.getItem(chave);
+    } catch (e) {
+      return null;
     }
+
   }
 
-  // 07 - RECUPERAR CARRINHO
+  function gravar(chave, dados) {
 
-  function carregarCarrinho() {
+    try {
+      localStorage.setItem(chave, dados);
+    } catch (e) {
+      console.warn("Armazenamento indisponível.");
+    }
+
+  }
+
+  function salvar() {
+
+    gravar(CONFIG.storage, JSON.stringify({
+
+      itens: [...carrinho.entries()],
+      tipo: valor("tipo"),
+      km: valor("km")
+
+    }));
+
+  }
+
+  function compativel(s) {
+
+    return s && (
+      (s.id === "remoto") ===
+      (valor("tipo") === "remoto")
+    );
+
+  }
+
+  function carregar() {
 
     try {
 
-      const salvo = localStorage.getItem(CONFIG.storage);
-
-      if (!salvo) {
-        return;
-      }
-
-      const dados = JSON.parse(salvo);
+      const dados = JSON.parse(
+        ler(CONFIG.storage) || "{}"
+      );
 
       if (!dados || typeof dados !== "object") {
         return;
       }
 
-      if (
-        dados.tipo === "remoto" ||
-        dados.tipo === "presencial"
-      ) {
+      if (["presencial", "remoto"].includes(dados.tipo)) {
         $("tipo").value = dados.tipo;
       }
+
+      const km = Number(dados.km);
 
       if (
         typeof dados.km === "string" &&
         dados.km !== "" &&
-        Number.isFinite(Number(dados.km)) &&
-        Number(dados.km) >= 0 &&
-        Number(dados.km) <= 500
+        Number.isFinite(km) &&
+        km >= 0 &&
+        km <= 500
       ) {
+
         $("km").value = dados.km;
+
       }
 
       if (Array.isArray(dados.itens)) {
 
-        dados.itens.forEach(function (item) {
+        dados.itens.forEach(item => {
 
           if (!Array.isArray(item)) {
             return;
           }
 
-          const id = item[0];
-          const qtd = Number(item[1]);
-          const servico = buscarServico(id);
+          const [id, qtd] = item;
 
           if (
-            servico &&
-            compativel(servico) &&
+            compativel(servico(id)) &&
             Number.isInteger(qtd) &&
             qtd > 0 &&
             qtd <= 99
           ) {
+
             carrinho.set(id, qtd);
+
           }
+
         });
+
       }
 
-    } catch (erro) {
+    } catch (e) {
 
-      console.warn(
-        "Carrinho anterior inválido ou indisponível.",
-        erro
-      );
+      console.warn("Carrinho anterior inválido.");
 
-      carrinho.clear();
     }
+
   }
 
-  // 08 - TIPO DE ATENDIMENTO
-
-  function compativel(servico) {
-
-    const remoto = $("tipo").value === "remoto";
-
-    return remoto
-      ? servico.id === "remoto"
-      : servico.id !== "remoto";
-  }
+  // 07 - TIPOS DE ATENDIMENTO
 
   function atualizarTipo() {
 
-    const remoto = $("tipo").value === "remoto";
+    const remoto = valor("tipo") === "remoto";
 
     $("campoKm").hidden = remoto;
-
     $("km").disabled = remoto;
-
     $("km").required = !remoto;
 
     let removidos = 0;
 
-    Array.from(carrinho.keys()).forEach(function (id) {
+    for (const id of carrinho.keys()) {
 
-      const servico = buscarServico(id);
-
-      if (!servico || !compativel(servico)) {
+      if (!compativel(servico(id))) {
 
         carrinho.delete(id);
-
         removidos++;
-      }
-    });
 
-    if (removidos > 0) {
-      notificar("Serviços incompatíveis foram removidos.");
+      }
+
+    }
+
+    if (removidos) {
+
+      avisar("Serviços incompatíveis foram removidos.");
+
     }
 
     renderCarrinho();
+
   }
 
-  // 09 - ADICIONAR AO ORCAMENTO
+  // 08 - ADICIONAR SERVIÇOS
 
-  function adicionarServico(id) {
+  function adicionar(id) {
 
-    const servico = buscarServico(id);
+    const s = servico(id);
 
-    if (!servico) {
+    if (!s) {
       return;
     }
 
-    if (!compativel(servico)) {
+    if (!compativel(s)) {
 
-      const novoTipo = id === "remoto"
+      const novo = id === "remoto"
         ? "remoto"
         : "presencial";
 
       if (
-        carrinho.size > 0 &&
-        !window.confirm(
-          "Alterar para atendimento " +
-          novoTipo +
-          "? Os serviços incompatíveis serão removidos."
+        carrinho.size &&
+        !confirm(
+          "Alterar para atendimento " + novo +
+          "? Serviços incompatíveis serão removidos."
         )
       ) {
         return;
       }
 
-      $("tipo").value = novoTipo;
+      $("tipo").value = novo;
 
       atualizarTipo();
+
     }
 
-    const componentes = PACOTES[id] || [];
+    const componentes = PACOTES[id] || [id];
 
-    const repetido = componentes.some(function (item) {
-      return carrinho.has(item);
-    });
+    const duplicado = [...carrinho.keys()].some(outro =>
 
-    const dentroDePacote = Array.from(
-      carrinho.keys()
-    ).some(function (item) {
-      return (PACOTES[item] || []).includes(id);
-    });
+      outro !== id &&
+      (PACOTES[outro] || [outro])
+        .some(c => componentes.includes(c))
 
-    if (repetido || dentroDePacote) {
+    );
 
-      if (
-        !window.confirm(
-          "Este serviço já pode estar incluído em um pacote. " +
-          "Deseja adicionar mesmo assim?"
-        )
-      ) {
-        return;
-      }
-    }
-
-    const quantidade = carrinho.get(id) || 0;
-
-    if (quantidade >= 99) {
-      notificar("Quantidade máxima atingida.");
+    if (
+      duplicado &&
+      !confirm(
+        "Há serviços repetidos entre os itens ou pacotes. Adicionar mesmo assim?"
+      )
+    ) {
       return;
     }
 
-    carrinho.set(id, quantidade + 1);
+    const qtd = carrinho.get(id) || 0;
+
+    if (qtd >= 99) {
+
+      return avisar("Quantidade máxima atingida.");
+
+    }
+
+    carrinho.set(id, qtd + 1);
 
     renderCarrinho();
 
-    notificar("✓ " + servico.nome + " adicionado.");
+    avisar("✓ " + s.nome + " adicionado.");
+
   }
 
-  // 10 - FILTROS
-
-  function renderCategorias() {
-
-    const categorias = [
-      "",
-      ...new Set(SERVICOS.map(function (s) {
-        return s.categoria;
-      }))
-    ];
-
-    const area = $("categorias");
-
-    area.textContent = "";
-
-    categorias.forEach(function (categoria) {
-
-      const texto = categoria
-        ? (ICONES[categoria] || "") + " " + categoria
-        : "Todos os serviços";
-
-      const classe =
-        "category-tab" +
-        (categoria === categoriaAtual ? " active" : "");
-
-      const botao = criarBotao(
-        texto,
-        classe,
-        "categoria",
-        categoria
-      );
-
-      botao.setAttribute(
-        "aria-pressed",
-        String(categoria === categoriaAtual)
-      );
-
-      area.appendChild(botao);
-    });
-  }
-
-  // 11 - CATALOGO
-
-  function renderCatalogo() {
-
-    const pesquisa = normalizar(valor("busca"));
-
-    const lista = SERVICOS.filter(function (s) {
-
-      const categoriaOk =
-        !categoriaAtual ||
-        s.categoria === categoriaAtual;
-
-      const pesquisaOk = normalizar(
-        s.nome + " " +
-        s.descricao + " " +
-        s.categoria
-      ).includes(pesquisa);
-
-      return categoriaOk && pesquisaOk;
-    });
-
-    const area = $("catalogo");
-
-    area.textContent = "";
-
-    $("resultadoBusca").textContent =
-      lista.length + " serviço(s) encontrado(s).";
-
-    lista.forEach(function (s) {
-
-      const card = criar("article", "service");
-
-      card.dataset.category = s.categoria;
-
-      card.appendChild(
-        criar("span", "service-symbol",
-          ICONES[s.categoria] || "+")
-      );
-
-      card.appendChild(
-        criar("span", "service-category", s.categoria)
-      );
-
-      card.appendChild(
-        criar("h3", "", s.nome)
-      );
-
-      card.appendChild(
-        criar("p", "", s.descricao)
-      );
-
-      card.appendChild(
-        criar("div", "price", moeda(s.preco))
-      );
-
-      card.appendChild(
-        criar(
-          "div",
-          "price-label",
-          (s.inicial ? "A partir de · " : "") +
-          "Por " + s.unidade
-        )
-      );
-
-      card.appendChild(
-        criarBotao(
-          "+ Adicionar ao orçamento",
-          "btn",
-          "adicionar",
-          s.id
-        )
-      );
-
-      area.appendChild(card);
-    });
-
-    if (!lista.length) {
-
-      area.appendChild(
-        criar(
-          "p",
-          "muted",
-          "Nenhum serviço encontrado."
-        )
-      );
-    }
-  }
-
-  // 12 - COMPARAR PACOTES
-
-  function renderPacotes() {
-
-    const area = $("listaPacotes");
-
-    area.textContent = "";
-
-    SERVICOS.filter(function (s) {
-      return s.categoria === "Pacotes";
-    }).forEach(function (s) {
-
-      const componentes = PACOTES[s.id] || [];
-
-      const separado = componentes.reduce(
-        function (total, id) {
-
-          const servico = buscarServico(id);
-
-          return total + (
-            servico ? servico.preco : 0
-          );
-        },
-        0
-      );
-
-      const economia = separado - s.preco;
-
-      const card = criar("article", "package-card");
-
-      card.appendChild(
-        criar("span", "service-symbol", "✦")
-      );
-
-      card.appendChild(
-        criar("h3", "", s.nome)
-      );
-
-      card.appendChild(
-        criar("p", "", s.descricao)
-      );
-
-      card.appendChild(
-        criar(
-          "p",
-          "muted",
-          "Separadamente: " + moeda(separado)
-        )
-      );
-
-      if (economia > 0) {
-
-        card.appendChild(
-          criar(
-            "span",
-            "saving",
-            "Economize " + moeda(economia)
-          )
-        );
-      }
-
-      card.appendChild(
-        criar("div", "price", moeda(s.preco))
-      );
-
-      card.appendChild(
-        criarBotao(
-          "Selecionar pacote",
-          "btn",
-          "adicionar",
-          s.id
-        )
-      );
-
-      area.appendChild(card);
-    });
-  }
-
-  // 13 - LISTA DO CARRINHO
-
-  function itensCarrinho() {
-
-    return SERVICOS.filter(function (s) {
-
-      return carrinho.has(s.id);
-
-    }).map(function (s) {
-
-      return Object.assign({}, s, {
-        qtd: carrinho.get(s.id)
-      });
-    });
-  }
-
-  // 14 - ALTERAR QUANTIDADES
-
-  function alterarQuantidade(id, alteracao) {
+  function alterar(id, delta) {
 
     if (!carrinho.has(id)) {
       return;
     }
 
-    const novaQuantidade =
-      carrinho.get(id) + alteracao;
+    const qtd = carrinho.get(id) + delta;
 
-    if (novaQuantidade <= 0) {
+    if (qtd <= 0) {
 
       carrinho.delete(id);
 
     } else {
 
-      carrinho.set(
-        id,
-        Math.min(99, novaQuantidade)
-      );
+      carrinho.set(id, Math.min(99, qtd));
+
     }
 
     renderCarrinho();
+
   }
 
-  // 15 - REMOVER SERVICO
+  // 09 - CATEGORIAS
 
-  function removerServico(id) {
+  function renderCategorias() {
 
-    carrinho.delete(id);
+    const area = $("categorias");
 
-    renderCarrinho();
+    area.replaceChildren();
 
-    notificar("Serviço removido.");
+    const categorias = [
+      "",
+      ...new Set(SERVICOS.map(s => s.categoria))
+    ];
+
+    categorias.forEach(c => {
+
+      const b = botao(
+
+        c
+          ? ICONES[c] + " " + c
+          : "Todos os serviços",
+
+        "category-tab" +
+          (c === categoriaAtual ? " active" : ""),
+
+        "categoria",
+        c
+
+      );
+
+      b.setAttribute(
+        "aria-pressed",
+        String(c === categoriaAtual)
+      );
+
+      area.append(b);
+
+    });
+
   }
 
-  // 16 - RENDERIZAR CARRINHO
+  // 10 - CATÁLOGO INTELIGENTE
+
+  function renderCatalogo() {
+
+    const q = normalizar(valor("busca"));
+
+    const lista = SERVICOS.filter(s =>
+
+      (!categoriaAtual || s.categoria === categoriaAtual) &&
+
+      normalizar(
+        s.nome + " " +
+        s.descricao + " " +
+        s.categoria
+      ).includes(q)
+
+    );
+
+    const ordem = $("ordenar")
+      ? valor("ordenar")
+      : "padrao";
+
+    if (ordem === "menor") {
+
+      lista.sort((a, b) => a.preco - b.preco);
+
+    }
+
+    if (ordem === "maior") {
+
+      lista.sort((a, b) => b.preco - a.preco);
+
+    }
+
+    if (ordem === "nome") {
+
+      lista.sort((a, b) =>
+        a.nome.localeCompare(b.nome, "pt-BR")
+      );
+
+    }
+
+    const area = $("catalogo");
+
+    area.replaceChildren();
+
+    $("resultadoBusca").textContent =
+      lista.length + " serviço(s) encontrado(s).";
+
+    lista.forEach(s => {
+
+      const card = criar("article", "service");
+
+      card.dataset.category = s.categoria;
+
+      const visual = criar("div", "service-visual");
+
+      visual.setAttribute("aria-hidden", "true");
+
+      visual.append(
+
+        criar(
+          "span",
+          "service-symbol",
+          ICONES[s.categoria]
+        )
+
+      );
+
+      card.append(
+
+        visual,
+
+        criar("span", "service-category", s.categoria),
+
+        criar("h3", "", s.nome),
+
+        criar("p", "", s.descricao),
+
+        criar("div", "price", moeda(s.preco)),
+
+        criar(
+          "div",
+          "price-label",
+          (s.inicial ? "A partir de · " : "") +
+          "Por " + s.unidade
+        ),
+
+        botao(
+          "+ Adicionar ao orçamento",
+          "btn",
+          "adicionar",
+          s.id
+        )
+
+      );
+
+      area.append(card);
+
+    });
+
+    if (!lista.length) {
+
+      area.append(
+        criar("p", "muted", "Nenhum serviço encontrado.")
+      );
+
+    }
+
+  }
+
+  // 11 - PACOTES PROMOCIONAIS
+
+  function renderPacotes() {
+
+    const area = $("listaPacotes");
+
+    area.replaceChildren();
+
+    SERVICOS
+      .filter(s => s.categoria === "Pacotes")
+      .forEach(s => {
+
+        const avulso = PACOTES[s.id].reduce(
+          (a, id) => a + servico(id).preco,
+          0
+        );
+
+        const economia = avulso - s.preco;
+
+        const card = criar("article", "package-card");
+
+        card.append(
+
+          criar("span", "service-symbol", "✦"),
+
+          criar("h3", "", s.nome),
+
+          criar("p", "", s.descricao),
+
+          criar(
+            "p",
+            "muted",
+            "Separadamente: " + moeda(avulso)
+          )
+
+        );
+
+        if (economia > 0) {
+
+          card.append(
+            criar(
+              "span",
+              "saving",
+              "Economize " + moeda(economia)
+            )
+          );
+
+        }
+
+        if (economia < 0) {
+
+          card.append(
+            criar(
+              "p",
+              "muted",
+              "Itens avulsos custam " +
+              moeda(-economia) + " a menos."
+            )
+          );
+
+        }
+
+        card.append(
+
+          criar("div", "price", moeda(s.preco)),
+
+          botao(
+            "Selecionar pacote",
+            "btn",
+            "adicionar",
+            s.id
+          )
+
+        );
+
+        area.append(card);
+
+      });
+
+  }
+
+  // 12 - RENDERIZAÇÃO DO CARRINHO
 
   function renderCarrinho() {
 
     const area = $("carrinho");
 
-    area.textContent = "";
+    area.replaceChildren();
 
-    const lista = itensCarrinho();
+    const lista = itens();
 
-    lista.forEach(function (s) {
+    lista.forEach(s => {
 
-      const row = criar("div", "cart-row");
+      const linha = criar("div", "cart-row");
 
       const info = criar("div");
 
-      info.appendChild(
-        criar("strong", "", s.nome)
-      );
+      info.append(
 
-      info.appendChild(
+        criar("strong", "", s.nome),
+
         criar(
           "div",
           "muted",
@@ -747,56 +740,62 @@
           " × " + s.qtd +
           " = " + moeda(s.preco * s.qtd)
         )
+
       );
 
       const controles = criar("div", "quantity");
 
-      const menos = criarBotao(
+      const menos = botao(
         "−", "outline", "menos", s.id
+      );
+
+      const mais = botao(
+        "+", "outline", "mais", s.id
       );
 
       menos.setAttribute(
         "aria-label", "Reduzir " + s.nome
       );
 
-      const mais = criarBotao(
-        "+", "outline", "mais", s.id
-      );
-
       mais.setAttribute(
         "aria-label", "Aumentar " + s.nome
       );
 
-      const remover = criarBotao(
-        "Remover", "outline", "remover", s.id
+      controles.append(
+
+        menos,
+
+        criar("span", "", s.qtd),
+
+        mais,
+
+        botao(
+          "Remover",
+          "outline",
+          "remover",
+          s.id
+        )
+
       );
 
-      controles.appendChild(menos);
+      linha.append(info, controles);
 
-      controles.appendChild(
-        criar("span", "", s.qtd)
-      );
+      area.append(linha);
 
-      controles.appendChild(mais);
-
-      controles.appendChild(remover);
-
-      row.appendChild(info);
-
-      row.appendChild(controles);
-
-      area.appendChild(row);
     });
 
     if (!lista.length) {
 
-      area.appendChild(
+      area.append(
+
         criar(
           "div",
           "empty-cart",
           "Seu carrinho está vazio. Escolha um serviço no catálogo."
         )
+
       );
+
     }
 
     $("limpar").disabled = !lista.length;
@@ -805,62 +804,73 @@
 
     renderResumo();
 
-    salvarCarrinho();
+    salvar();
+
   }
 
-  // 17 - CALCULO FINANCEIRO
+  // 13 - CÁLCULO FINANCEIRO
 
   function calcular() {
 
-    const lista = itensCarrinho();
+    const lista = itens();
 
-    const subtotal = arredondar(
-      lista.reduce(function (total, s) {
-        return total + s.preco * s.qtd;
-      }, 0)
+    const subtotal = arred(
+
+      lista.reduce(
+        (a, s) => a + s.preco * s.qtd,
+        0
+      )
+
     );
 
     const complemento = lista.length
+
       ? Math.max(0, CONFIG.minimo - subtotal)
       : 0;
 
-    const mao = arredondar(
-      subtotal + complemento
-    );
+    const mao = arred(subtotal + complemento);
 
-    const remoto = $("tipo").value === "remoto";
+    const remoto = valor("tipo") === "remoto";
 
-    const km = Number($("km").value);
+    const km = Number(valor("km"));
 
-    const distanciaValida = remoto || (
-      $("km").value.trim() !== "" &&
+    const valida = remoto || (
+
+      valor("km") !== "" &&
       Number.isFinite(km) &&
       km >= 0 &&
       km <= 500 &&
       $("km").validity.valid
+
     );
 
-    const distancia =
-      remoto || !distanciaValida
-        ? 0
-        : arredondar(km * 2);
+    const distancia = remoto || !valida
+
+      ? 0
+      : arred(km * 2);
 
     const deslocamento = lista.length
-      ? arredondar(distancia * CONFIG.valorKm)
+
+      ? arred(distancia * CONFIG.valorKm)
       : 0;
 
     return {
-      subtotal: subtotal,
-      complemento: complemento,
-      mao: mao,
-      distancia: distancia,
-      distanciaValida: distanciaValida,
-      deslocamento: deslocamento,
-      total: arredondar(mao + deslocamento)
+
+      subtotal,
+      complemento,
+      mao,
+      distancia,
+      deslocamento,
+
+      total: arred(mao + deslocamento),
+
+      valida
+
     };
+
   }
 
-  // 18 - RESUMO DO ORCAMENTO
+  // 14 - RESUMO FINANCEIRO
 
   function renderResumo() {
 
@@ -868,281 +878,184 @@
 
     const area = $("resumo");
 
-    area.textContent = "";
+    area.replaceChildren();
 
-    function linha(titulo, texto) {
+    [
 
-      const row = criar("div", "line");
+      ["Serviços", moeda(c.subtotal)],
 
-      row.appendChild(
-        criar("span", "", titulo)
+      ["Complemento do mínimo", moeda(c.complemento)],
+
+      ["Mão de obra", moeda(c.mao)],
+
+      [
+        "Distância ida + volta",
+        c.valida
+          ? c.distancia.toLocaleString("pt-BR") + " km"
+          : "A informar"
+      ],
+
+      [
+        "Deslocamento",
+        c.valida
+          ? moeda(c.deslocamento)
+          : "A calcular"
+      ]
+
+    ].forEach(([nome, valor]) => {
+
+      const linha = criar("div", "line");
+
+      linha.append(
+
+        criar("span", "", nome),
+
+        criar("strong", "", valor)
+
       );
 
-      row.appendChild(
-        criar("strong", "", texto)
-      );
+      area.append(linha);
 
-      area.appendChild(row);
-    }
-
-    linha("Serviços", moeda(c.subtotal));
-
-    linha(
-      "Complemento do mínimo",
-      moeda(c.complemento)
-    );
-
-    linha(
-      "Mão de obra",
-      moeda(c.mao)
-    );
-
-    linha(
-      "Distância ida + volta",
-      c.distanciaValida
-        ? c.distancia.toLocaleString("pt-BR") + " km"
-        : "A informar"
-    );
-
-    linha(
-      "Deslocamento",
-      c.distanciaValida
-        ? moeda(c.deslocamento)
-        : "A calcular"
-    );
+    });
 
     const total = criar("div", "total");
 
-    total.appendChild(
+    total.append(
+
       criar(
         "small",
         "",
-        c.distanciaValida
+        c.valida
           ? "TOTAL ESTIMADO"
           : "SUBTOTAL SEM DESLOCAMENTO"
-      )
-    );
+      ),
 
-    total.appendChild(
-      criar("strong", "", moeda(c.total))
-    );
+      criar("strong", "", moeda(c.total)),
 
-    total.appendChild(
       criar(
         "small",
         "",
         "Sujeito à confirmação da AC TECH."
       )
+
     );
 
-    area.appendChild(total);
+    area.append(total);
 
-    atualizarFlutuante();
-  }
-
-  // 19 - CARRINHO FLUTUANTE
-
-  function atualizarFlutuante() {
-
-    const quantidade = itensCarrinho().reduce(
-      function (total, s) {
-        return total + s.qtd;
-      }, 0
+    const qtd = itens().reduce(
+      (a, s) => a + s.qtd,
+      0
     );
-
-    const c = calcular();
 
     $("quantidadeFlutuante").textContent =
-      quantidade +
-      (quantidade === 1 ? " item" : " itens");
+
+      qtd + (qtd === 1 ? " item" : " itens");
 
     $("totalFlutuante").textContent =
+
       moeda(c.total) +
-      (
-        quantidade && !c.distanciaValida
-          ? " + desloc."
-          : ""
-      );
+      (qtd && !c.valida ? " + desloc." : "");
+
   }
 
-  // 20 - EVENTOS DE CLIQUE CENTRALIZADOS
+  // 15 - DATA E PROTOCOLO
 
-  function tratarClique(evento) {
+  function hoje() {
 
-    if (!(evento.target instanceof Element)) {
-      return;
-    }
-
-    const botao = evento.target.closest(
-      "button[data-acao]"
-    );
-
-    if (!botao || botao.disabled) {
-      return;
-    }
-
-    const acao = botao.dataset.acao;
-
-    const id = botao.dataset.id || "";
-
-    switch (acao) {
-
-      case "adicionar":
-        adicionarServico(id);
-        break;
-
-      case "remover":
-        removerServico(id);
-        break;
-
-      case "mais":
-        alterarQuantidade(id, 1);
-        break;
-
-      case "menos":
-        alterarQuantidade(id, -1);
-        break;
-
-      case "categoria":
-
-        categoriaAtual = id;
-
-        renderCategorias();
-
-        renderCatalogo();
-
-        break;
-    }
-  }
-
-  // 21 - LIMPAR CARRINHO
-
-  function limparCarrinho() {
-
-    if (!carrinho.size) {
-      return;
-    }
-
-    if (!window.confirm("Deseja limpar o carrinho?")) {
-      return;
-    }
-
-    carrinho.clear();
-
-    renderCarrinho();
-
-    notificar("Carrinho limpo.");
-  }
-
-  // 22 - MASCARA DE TELEFONE
-
-  function mascaraTelefone() {
-
-    const campo = $("telefone");
-
-    const numero = campo.value
-      .replace(/\D/g, "")
-      .slice(0, 11);
-
-    if (numero.length <= 2) {
-
-      campo.value = numero;
-
-    } else if (numero.length <= 6) {
-
-      campo.value =
-        "(" + numero.slice(0, 2) + ") " +
-        numero.slice(2);
-
-    } else {
-
-      const corte = numero.length === 11
-        ? 7
-        : 6;
-
-      campo.value =
-        "(" + numero.slice(0, 2) + ") " +
-        numero.slice(2, corte) + "-" +
-        numero.slice(corte);
-    }
-
-    campo.setCustomValidity("");
-  }
-
-  // 23 - CONTADOR DE CARACTERES
-
-  function atualizarContador() {
-
-    $("contador").textContent =
-      $("descricao").value.length +
-      " / 1000 caracteres";
-  }
-
-  // 24 - DATAS
-
-  function dataLocal() {
-
-    const agora = new Date();
+    const d = new Date();
 
     return [
-      agora.getFullYear(),
-      String(agora.getMonth() + 1).padStart(2, "0"),
-      String(agora.getDate()).padStart(2, "0")
+
+      d.getFullYear(),
+
+      String(d.getMonth() + 1).padStart(2, "0"),
+
+      String(d.getDate()).padStart(2, "0")
+
     ].join("-");
+
   }
 
-  function formatarData(data) {
+  const dataBR = data => data
 
-    if (!data) {
-      return "A combinar";
-    }
+    ? data.split("-").reverse().join("/")
+    : "A combinar";
 
-    const partes = data.split("-");
-
-    return partes[2] + "/" +
-      partes[1] + "/" +
-      partes[0];
-  }
-
-  // 25 - PROTOCOLO COM FALLBACK
-
-  function gerarProtocolo() {
+  function protocolo() {
 
     let codigo;
 
     try {
 
-      if (
-        window.crypto &&
-        window.crypto.getRandomValues
-      ) {
+      codigo = crypto
 
-        codigo = window.crypto
-          .getRandomValues(new Uint32Array(1))[0]
-          .toString(16)
-          .toUpperCase()
-          .padStart(8, "0");
+        .getRandomValues(new Uint32Array(1))[0]
 
-      } else {
+        .toString(16)
 
-        codigo = Date.now()
-          .toString(36)
-          .toUpperCase();
-      }
+        .toUpperCase()
 
-    } catch (erro) {
+        .padStart(8, "0");
+
+    } catch (e) {
 
       codigo = Date.now()
         .toString(36)
         .toUpperCase();
+
     }
 
     return "ACT-" +
-      dataLocal().replace(/-/g, "") +
+      hoje().replace(/-/g, "") +
       "-" + codigo;
+
   }
 
-  // 26 - ABRIR E FECHAR ORCAMENTO
+  // 16 - MÁSCARA DE TELEFONE
+
+  function mascara() {
+
+    const campo = $("telefone");
+
+    const n = campo.value
+      .replace(/\D/g, "")
+      .slice(0, 11);
+
+    const corte = n.length === 11 ? 7 : 6;
+
+    if (n.length <= 2) {
+
+      campo.value = n;
+
+    } else if (n.length <= 6) {
+
+      campo.value =
+        "(" + n.slice(0, 2) + ") " +
+        n.slice(2);
+
+    } else {
+
+      campo.value =
+        "(" + n.slice(0, 2) + ") " +
+        n.slice(2, corte) + "-" +
+        n.slice(corte);
+
+    }
+
+    campo.setCustomValidity("");
+
+  }
+
+  function contador() {
+
+    $("contador").textContent =
+
+      $("descricao").value.length +
+      " / 1000 caracteres";
+
+  }
+
+  // 17 - JANELA DO ORÇAMENTO
 
   function abrirModal() {
 
@@ -1153,6 +1066,7 @@
     document.body.style.overflow = "hidden";
 
     $("fechar").focus();
+
   }
 
   function fecharModal() {
@@ -1161,53 +1075,48 @@
 
     document.body.style.overflow = "";
 
-    if (
-      focoAnterior &&
-      typeof focoAnterior.focus === "function"
-    ) {
+    if (focoAnterior) {
 
       focoAnterior.focus();
+
     }
+
   }
 
-  // 27 - GERAR ORCAMENTO
+  // 18 - GERAR ORÇAMENTO PROFISSIONAL
 
-  function gerarOrcamento(evento) {
+  function gerarOrcamento(e) {
 
-    evento.preventDefault();
+    e.preventDefault();
 
     $("erro").textContent = "";
 
+    const erro = t => {
+
+      $("erro").textContent = t;
+
+    };
+
     if (!carrinho.size) {
 
-      $("erro").textContent =
-        "Adicione pelo menos um serviço.";
+      return erro("Adicione pelo menos um serviço.");
 
-      return;
     }
 
-    const obrigatorios = [
-      "nome",
-      "telefone",
-      "cidade",
-      "bairro",
-      "descricao"
-    ];
+    if (
+      ["nome", "telefone", "cidade"]
+        .some(id => !valor(id))
+    ) {
 
-    if (obrigatorios.some(function (id) {
-      return !valor(id);
-    })) {
+      return erro("Preencha os campos obrigatórios.");
 
-      $("erro").textContent =
-        "Preencha todos os campos obrigatórios.";
-
-      return;
     }
 
-    const numero = valor("telefone")
-      .replace(/\D/g, "");
-
-    if (![10, 11].includes(numero.length)) {
+    if (
+      ![10, 11].includes(
+        valor("telefone").replace(/\D/g, "").length
+      )
+    ) {
 
       $("telefone").setCustomValidity(
         "Informe um telefone válido com DDD."
@@ -1216,58 +1125,57 @@
       $("telefone").reportValidity();
 
       return;
+
     }
 
     if (!$("consentimento").checked) {
 
-      $("erro").textContent =
-        "Autorize o compartilhamento dos dados.";
+      return erro("Autorize o uso dos dados.");
 
-      return;
     }
 
-    if (
-      valor("data") &&
-      valor("data") < dataLocal()
-    ) {
+    if (valor("data") && valor("data") < hoje()) {
 
-      $("erro").textContent =
-        "Escolha uma data atual ou futura.";
+      return erro("Escolha uma data atual ou futura.");
 
-      return;
     }
 
-    if (itensCarrinho().some(function (s) {
-      return !compativel(s);
-    })) {
+    if (itens().some(s => !compativel(s))) {
 
-      $("erro").textContent =
-        "Revise o tipo de atendimento.";
+      return erro("Revise o tipo de atendimento.");
 
-      return;
     }
 
     const c = calcular();
 
-    if (!c.distanciaValida) {
+    if (!c.valida) {
 
-      $("erro").textContent =
-        "Informe corretamente a distância de ida.";
+      return erro("Informe corretamente a distância de ida.");
 
-      return;
     }
 
-    if (!$("formulario").checkValidity()) {
-
-      $("formulario").reportValidity();
+    if (!$("formulario").reportValidity()) {
 
       return;
+
     }
 
     if (!protocoloAtual) {
 
-      protocoloAtual = gerarProtocolo();
+      protocoloAtual = protocolo();
+
     }
+
+    const descricao = valor("descricao") ||
+      "A detalhar com o técnico.";
+
+    const bairro = valor("bairro") || "A combinar";
+
+    const tipo = valor("tipo") === "remoto"
+      ? "Remoto"
+      : "Presencial";
+
+    const emissao = new Date().toLocaleString("pt-BR");
 
     const linhas = [
 
@@ -1275,8 +1183,7 @@
 
       "Protocolo: " + protocoloAtual,
 
-      "Emissão: " +
-        new Date().toLocaleString("pt-BR"),
+      "Emissão: " + emissao,
 
       "",
 
@@ -1288,16 +1195,15 @@
 
       "Cidade: " + valor("cidade"),
 
-      "Bairro: " + valor("bairro"),
+      "Bairro: " + bairro,
 
       "",
 
       "ATENDIMENTO",
 
-      "Tipo: " + valor("tipo"),
+      "Tipo: " + tipo,
 
-      "Data pretendida: " +
-        formatarData(valor("data")),
+      "Data pretendida: " + dataBR(valor("data")),
 
       "Horário: " + valor("horario"),
 
@@ -1305,23 +1211,16 @@
 
       "",
 
-      "SERVIÇOS SOLICITADOS"
+      "SERVIÇOS SOLICITADOS",
 
-    ];
-
-    itensCarrinho().forEach(function (s) {
-
-      linhas.push(
+      ...itens().map(s =>
 
         s.qtd + " × " +
         s.nome + ": " +
         (s.inicial ? "a partir de " : "") +
         moeda(s.preco * s.qtd)
 
-      );
-    });
-
-    linhas.push(
+      ),
 
       "",
 
@@ -1329,30 +1228,26 @@
 
       "Subtotal: " + moeda(c.subtotal),
 
-      "Complemento do mínimo: " +
-        moeda(c.complemento),
+      "Complemento do mínimo: " + moeda(c.complemento),
 
       "Mão de obra: " + moeda(c.mao),
 
       "Distância total: " +
         c.distancia.toLocaleString("pt-BR") + " km",
 
-      "Taxa por km: " +
-        moeda(CONFIG.valorKm),
+      "Taxa por km: " + moeda(CONFIG.valorKm),
 
-      "Deslocamento: " +
-        moeda(c.deslocamento),
+      "Deslocamento: " + moeda(c.deslocamento),
 
       "",
 
-      "TOTAL ESTIMADO: " +
-        moeda(c.total),
+      "TOTAL ESTIMADO: " + moeda(c.total),
 
       "",
 
       "DESCRIÇÃO",
 
-      valor("descricao"),
+      descricao,
 
       "",
 
@@ -1362,6 +1257,8 @@
 
       "Valores e distância sujeitos à confirmação.",
 
+      "Validade da estimativa: 7 dias.",
+
       "A solicitação não confirma o agendamento.",
 
       "",
@@ -1370,9 +1267,9 @@
 
       "Redes • Manutenção • Tecnologia",
 
-      "Instagram: @" + CONFIG.instagram
+      "Instagram: @ac_tech.info"
 
-    );
+    ];
 
     mensagemAtual = linhas.join("\n");
 
@@ -1380,9 +1277,100 @@
 
     $("textoImpressao").textContent = mensagemAtual;
 
-    // LINK DIRETO, SEM WINDOW.OPEN
+    // DOCUMENTO PARA IMPRESSÃO
+
+    $("printProtocolo").textContent =
+
+      "Protocolo: " + protocoloAtual +
+      " | Emissão: " + emissao;
+
+    $("printCliente").replaceChildren(
+
+      criar(
+        "p",
+        "",
+        "Cliente: " + valor("nome") +
+        " · WhatsApp: " + valor("telefone")
+      ),
+
+      criar(
+        "p",
+        "",
+        "Local: " + valor("cidade") +
+        " / " + bairro + " · " + tipo
+      ),
+
+      criar(
+        "p",
+        "",
+        "Preferência: " + dataBR(valor("data")) +
+        " · " + valor("horario") +
+        " · Pagamento: " + valor("pagamento")
+      )
+
+    );
+
+    $("printItens").replaceChildren();
+
+    itens().forEach(s => {
+
+      const tr = criar("tr");
+
+      [
+
+        s.nome + (s.inicial ? " (a partir de)" : ""),
+        s.qtd,
+        moeda(s.preco),
+        moeda(s.preco * s.qtd)
+
+      ].forEach(v => {
+
+        tr.append(criar("td", "", v));
+
+      });
+
+      $("printItens").append(tr);
+
+    });
+
+    $("printResumo").replaceChildren(
+
+      criar(
+        "p",
+        "",
+        "Subtotal: " + moeda(c.subtotal) +
+        " · Complemento mínimo: " +
+        moeda(c.complemento)
+      ),
+
+      criar(
+        "p",
+        "",
+        "Deslocamento: " + c.distancia +
+        " km × " + moeda(CONFIG.valorKm) +
+        " = " + moeda(c.deslocamento)
+      ),
+
+      criar(
+        "strong",
+        "print-total",
+        "TOTAL ESTIMADO: " + moeda(c.total)
+      )
+
+    );
+
+    $("printDescricao").replaceChildren(
+
+      criar("h3", "", "Descrição"),
+
+      criar("p", "", descricao)
+
+    );
+
+    // INTEGRACAO COM WHATSAPP
 
     $("enviar").href =
+
       "https://wa.me/" +
       CONFIG.whatsapp +
       "?text=" +
@@ -1391,11 +1379,12 @@
     $("feedback").textContent = "";
 
     abrirModal();
+
   }
 
-  // 28 - COPIAR ORCAMENTO
+  // 19 - COPIAR ORÇAMENTO
 
-  async function copiarOrcamento() {
+  async function copiar() {
 
     if (!mensagemAtual) {
       return;
@@ -1403,392 +1392,237 @@
 
     try {
 
-      if (
-        !navigator.clipboard ||
-        !navigator.clipboard.writeText
-      ) {
-        throw new Error("Clipboard indisponível");
-      }
+      await navigator.clipboard.writeText(mensagemAtual);
 
-      await navigator.clipboard.writeText(
-        mensagemAtual
-      );
+      $("feedback").textContent = "✓ Orçamento copiado.";
 
-      $("feedback").textContent =
-        "✓ Orçamento copiado.";
+    } catch (e) {
 
-    } catch (erro) {
-
-      const campo = document.createElement("textarea");
+      const campo = criar("textarea");
 
       campo.value = mensagemAtual;
 
-      campo.style.position = "fixed";
-
-      campo.style.left = "-9999px";
-
-      $("modal").appendChild(campo);
+      $("modal").append(campo);
 
       campo.select();
 
-      let copiado = false;
+      let sucesso = false;
 
       try {
 
-        copiado = document.execCommand("copy");
+        sucesso = document.execCommand("copy");
 
-      } catch (e) {
-
-        copiado = false;
-      }
+      } catch (e) {}
 
       campo.remove();
 
-      $("feedback").textContent = copiado
+      $("feedback").textContent = sucesso
+
         ? "✓ Orçamento copiado."
-        : "Selecione e copie o texto manualmente.";
-    }
-  }
 
-  // 29 - IMPRIMIR ORCAMENTO
+        : "Selecione e copie o texto da prévia manualmente.";
 
-  function imprimirOrcamento() {
-
-    if (!mensagemAtual) {
-      return;
     }
 
-    window.print();
   }
 
-  // 30 - MODO CLARO E ESCURO
+  // 20 - AC TECH IA
 
-  function aplicarTema(escuro) {
+  function recomendar(pergunta) {
 
-    document.body.classList.toggle(
-      "dark", escuro
-    );
+    const q = normalizar(pergunta);
 
-    $("tema").textContent = escuro
-      ? "☀"
-      : "☾";
+    const regras = [
 
-    $("tema").setAttribute(
-      "aria-pressed",
-      String(escuro)
-    );
+      [
+        /impress|scanner|toner/,
+        "Podemos avaliar a conexão e a configuração da impressora.",
+        ["impressora", "diagnostico"]
+      ],
 
-    $("tema").setAttribute(
-      "aria-label",
-      escuro
-        ? "Ativar modo claro"
-        : "Ativar modo escuro"
-    );
-  }
+      [
+        /wifi|wi-fi|roteador|internet|rede|sinal|repetidor/,
+        "Confirme se o problema ocorre em todos os dispositivos. Podemos avaliar roteador e alcance.",
+        ["roteador", "repetidor", "apconfig"]
+      ],
 
-  function alternarTema() {
+      [
+        /lento|trav|demora|ssd|memoria|ram|upgrade/,
+        "A lentidão pode ter várias causas. Recomendamos diagnóstico antes de comprar componentes.",
+        ["diagnostico", "ssd", "ram"]
+      ],
 
-    const escuro = !document.body
-      .classList.contains("dark");
+      [
+        /limpez|poeira|esquent|aquec/,
+        "Evite utilizar equipamento superaquecendo. A limpeza preventiva ou avaliação pode ajudar.",
+        ["pc", "notebook", "diagnostico"]
+      ],
 
-    aplicarTema(escuro);
+      [
+        /format|windows|driver|sistema|software/,
+        "Proteja seus arquivos antes de formatar. Podemos avaliar o sistema e os drivers.",
+        ["formatacao", "drivers"]
+      ],
 
-    try {
+      [
+        /remoto|online/,
+        "Suporte remoto para problemas compatíveis, sem deslocamento.",
+        ["remoto"]
+      ],
 
-      localStorage.setItem(
-        "ac-tech-tema",
-        escuro ? "dark" : "light"
-      );
-
-    } catch (erro) {
-
-      console.warn(
-        "Preferência de tema indisponível."
-      );
-    }
-  }
-
-  // 31 - MENU RESPONSIVO
-
-  function fecharMenu() {
-
-    $("menu").classList.remove("open");
-
-    $("menuBtn").textContent = "☰";
-
-    $("menuBtn").setAttribute(
-      "aria-expanded", "false"
-    );
-
-    $("menuBtn").setAttribute(
-      "aria-label", "Abrir menu"
-    );
-  }
-
-  function alternarMenu() {
-
-    const aberto = $("menu")
-      .classList.toggle("open");
-
-    $("menuBtn").textContent = aberto
-      ? "✕"
-      : "☰";
-
-    $("menuBtn").setAttribute(
-      "aria-expanded",
-      String(aberto)
-    );
-
-    $("menuBtn").setAttribute(
-      "aria-label",
-      aberto ? "Fechar menu" : "Abrir menu"
-    );
-  }
-
-  // 32 - TECLADO E ACESSIBILIDADE
-
-  function tratarTeclado(evento) {
-
-    if (evento.key === "Escape") {
-
-      if (!$("modal").hidden) {
-        fecharModal();
-      }
-
-      fecharMenu();
-    }
-
-    if (
-      evento.key === "Tab" &&
-      !$("modal").hidden
-    ) {
-
-      const focaveis = $("modal")
-        .querySelectorAll(
-          "button:not(:disabled), a[href], input, textarea"
-        );
-
-      if (!focaveis.length) {
-        return;
-      }
-
-      const primeiro = focaveis[0];
-
-      const ultimo = focaveis[focaveis.length - 1];
-
-      if (
-        evento.shiftKey &&
-        document.activeElement === primeiro
-      ) {
-
-        evento.preventDefault();
-
-        ultimo.focus();
-
-      } else if (
-        !evento.shiftKey &&
-        document.activeElement === ultimo
-      ) {
-
-        evento.preventDefault();
-
-        primeiro.focus();
-      }
-    }
-  }
-
-  // 33 - VERIFICAR ELEMENTOS HTML
-
-  function verificarElementos() {
-
-    const ids = [
-
-      "menu", "menuBtn", "tema",
-
-      "busca", "categorias", "catalogo",
-
-      "resultadoBusca", "listaPacotes",
-
-      "carrinho", "limpar", "resumo",
-
-      "formulario", "nome", "telefone",
-
-      "cidade", "bairro", "tipo",
-
-      "campoKm", "km", "data",
-
-      "horario", "pagamento", "descricao",
-
-      "contador", "consentimento", "erro",
-
-      "quantidadeFlutuante", "totalFlutuante",
-
-      "notificacao", "modal", "fechar",
-
-      "previa", "enviar", "copiar",
-
-      "imprimir", "feedback",
-
-      "textoImpressao", "ano"
+      [
+        /preco|valor|orcamento/,
+        "Consulte o catálogo. Mão de obra mínima de R$ 50, peças separadas.",
+        ["diagnostico"]
+      ]
 
     ];
 
-    const ausentes = ids.filter(function (id) {
-      return !$(id);
-    });
+    const r = regras.find(x => x[0].test(q)) ||
 
-    if (ausentes.length) {
+      [
+        null,
+        "Recomendamos avaliação técnica para identificar o problema.",
+        ["diagnostico"]
+      ];
 
-      console.error(
-        "Elementos HTML ausentes:",
-        ausentes
+    const area = $("respostaIA");
+
+    area.replaceChildren(
+
+      criar("p", "", r[1])
+
+    );
+
+    r[2].forEach(id => {
+
+      const s = servico(id);
+
+      const b = botao(
+
+        s.nome + " · " + moeda(s.preco),
+
+        "outline",
+
+        "adicionar",
+
+        id
+
       );
 
-      const aviso = document.createElement("p");
+      b.style.margin = "4px";
 
-      aviso.textContent =
-        "O sistema detectou arquivos incompatíveis. " +
-        "Atualize o HTML e o JavaScript para a versão 4.3.";
+      area.append(b);
 
-      aviso.style.background = "#fff1cd";
+    });
 
-      aviso.style.color = "#714b00";
-
-      aviso.style.padding = "15px";
-
-      aviso.setAttribute("role", "alert");
-
-      document.body.prepend(aviso);
-
-      return false;
-    }
-
-    return true;
   }
 
-  // 34 - INICIALIZACAO SEGURA
+  // 21 - TEMA CLARO E ESCURO
 
-  function iniciarSistema() {
+  function tema(escuro) {
 
-    if (!verificarElementos()) {
-      return;
-    }
+    document.body.classList.toggle("dark", escuro);
 
-    // EVENTOS DOS BOTOES DINAMICOS
+    $("tema").textContent = escuro ? "☀" : "☾";
 
-    document.addEventListener(
-      "click",
-      tratarClique
+    $("tema").setAttribute(
+
+      "aria-pressed",
+
+      String(escuro)
+
     );
 
-    // MENU
+    $("tema").setAttribute(
 
-    ouvir("menuBtn", "click", alternarMenu);
+      "aria-label",
 
-    $("menu").querySelectorAll("a")
-      .forEach(function (link) {
+      escuro
+        ? "Ativar modo claro"
+        : "Ativar modo escuro"
 
-        link.addEventListener(
-          "click",
-          fecharMenu
-        );
-      });
+    );
 
-    // TEMA
+  }
 
-    ouvir("tema", "click", alternarTema);
+  // 22 - MENU RESPONSIVO
 
-    let temaSalvo = null;
+  function menu(aberto) {
 
-    try {
+    $("menu").classList.toggle("open", aberto);
 
-      temaSalvo = localStorage.getItem(
-        "ac-tech-tema"
+    $("menuBtn").textContent = aberto ? "✕" : "☰";
+
+    $("menuBtn").setAttribute(
+
+      "aria-expanded",
+
+      String(aberto)
+
+    );
+
+    $("menuBtn").setAttribute(
+
+      "aria-label",
+
+      aberto ? "Fechar menu" : "Abrir menu"
+
+    );
+
+  }
+
+  // 23 - INICIALIZAÇÃO DO SISTEMA
+
+  function iniciar() {
+
+    const obrigatorios = [
+
+      "menu", "menuBtn", "tema",
+      "busca", "categorias", "catalogo",
+      "resultadoBusca", "listaPacotes",
+      "carrinho", "limpar", "resumo",
+      "formulario", "nome", "telefone",
+      "cidade", "bairro", "tipo",
+      "campoKm", "km", "data", "horario",
+      "pagamento", "descricao", "contador",
+      "consentimento", "erro",
+      "quantidadeFlutuante", "totalFlutuante",
+      "notificacao", "modal", "fechar",
+      "previa", "enviar", "copiar",
+      "imprimir", "feedback", "textoImpressao",
+      "ano", "printProtocolo", "printCliente",
+      "printItens", "printResumo",
+      "printDescricao", "pergunta", "respostaIA"
+
+    ];
+
+    const faltando = obrigatorios.filter(id => !$(id));
+
+    if (faltando.length) {
+
+      console.error(
+        "HTML incompatível. IDs ausentes:",
+        faltando
       );
 
-    } catch (erro) {
+      return;
 
-      console.warn("Tema anterior indisponível.");
     }
 
-    aplicarTema(
-      temaSalvo !== "light"
-    );
+    if (!valor("descricao")) {
 
-    // BUSCA
+      $("descricao").value = "";
 
-    ouvir("busca", "input", renderCatalogo);
+    }
 
-    // CARRINHO
+    $("ano").textContent = new Date().getFullYear();
 
-    ouvir("limpar", "click", limparCarrinho);
+    $("data").min = hoje();
 
-    ouvir("tipo", "change", atualizarTipo);
+    tema(ler(CONFIG.tema) !== "light");
 
-    ouvir("km", "input", function () {
-
-      renderResumo();
-
-      salvarCarrinho();
-    });
-
-    // FORMULARIO
-
-    ouvir("telefone", "input", mascaraTelefone);
-
-    ouvir("descricao", "input", atualizarContador);
-
-    ouvir("formulario", "submit", gerarOrcamento);
-
-    ouvir("formulario", "input", function () {
-
-      protocoloAtual = "";
-
-      $("erro").textContent = "";
-    });
-
-    ouvir("formulario", "change", function () {
-
-      protocoloAtual = "";
-    });
-
-    // MODAL
-
-    ouvir("fechar", "click", fecharModal);
-
-    ouvir("modal", "click", function (evento) {
-
-      if (evento.target === $("modal")) {
-
-        fecharModal();
-      }
-    });
-
-    ouvir("copiar", "click", copiarOrcamento);
-
-    ouvir("imprimir", "click", imprimirOrcamento);
-
-    ouvir("enviar", "click", function () {
-
-      $("feedback").textContent =
-        "Confirme o envio dentro do WhatsApp.";
-    });
-
-    document.addEventListener(
-      "keydown",
-      tratarTeclado
-    );
-
-    // DATA E ANO
-
-    $("ano").textContent =
-      new Date().getFullYear();
-
-    $("data").min = dataLocal();
-
-    // RENDERIZACAO
-
-    carregarCarrinho();
+    carregar();
 
     renderCategorias();
 
@@ -1798,31 +1632,316 @@
 
     atualizarTipo();
 
-    atualizarContador();
+    contador();
+
+    // 24 - EVENTOS DO CATÁLOGO
+
+    document.addEventListener("click", e => {
+
+      const b = e.target.closest("button[data-acao]");
+
+      if (!b || b.disabled) {
+
+        return;
+
+      }
+
+      const id = b.dataset.id;
+
+      switch (b.dataset.acao) {
+
+        case "adicionar":
+
+          adicionar(id);
+
+          break;
+
+        case "menos":
+
+          alterar(id, -1);
+
+          break;
+
+        case "mais":
+
+          alterar(id, 1);
+
+          break;
+
+        case "remover":
+
+          carrinho.delete(id);
+
+          renderCarrinho();
+
+          break;
+
+        case "categoria":
+
+          categoriaAtual = id;
+
+          renderCategorias();
+
+          renderCatalogo();
+
+          break;
+
+      }
+
+    });
+
+    // 25 - EVENTOS DE PESQUISA E CARRINHO
+
+    ouvir("busca", "input", renderCatalogo);
+
+    ouvir("ordenar", "change", renderCatalogo);
+
+    ouvir("tipo", "change", atualizarTipo);
+
+    ouvir("km", "input", () => {
+
+      renderResumo();
+
+      salvar();
+
+    });
+
+    ouvir("limpar", "click", () => {
+
+      if (
+        carrinho.size &&
+        confirm("Deseja limpar o carrinho?")
+      ) {
+
+        carrinho.clear();
+
+        renderCarrinho();
+
+        avisar("Carrinho limpo.");
+
+      }
+
+    });
+
+    // 26 - EVENTOS DO FORMULÁRIO
+
+    ouvir("telefone", "input", mascara);
+
+    ouvir("descricao", "input", contador);
+
+    ouvir("formulario", "submit", gerarOrcamento);
+
+    ouvir("formulario", "input", () => {
+
+      protocoloAtual = "";
+
+      $("erro").textContent = "";
+
+    });
+
+    ouvir("formulario", "change", () => {
+
+      protocoloAtual = "";
+
+    });
+
+    // 27 - EVENTOS DE TEMA E MENU
+
+    ouvir("tema", "click", () => {
+
+      const escuro = !document.body
+        .classList.contains("dark");
+
+      tema(escuro);
+
+      gravar(
+        CONFIG.tema,
+        escuro ? "dark" : "light"
+      );
+
+    });
+
+    ouvir("menuBtn", "click", () => {
+
+      menu(!$("menu").classList.contains("open"));
+
+    });
+
+    $("menu")
+      .querySelectorAll("a")
+      .forEach(a => {
+
+        a.addEventListener("click", () => menu(false));
+
+      });
+
+    // 28 - EVENTOS DO ORÇAMENTO
+
+    ouvir("fechar", "click", fecharModal);
+
+    ouvir("modal", "click", e => {
+
+      if (e.target === $("modal")) {
+
+        fecharModal();
+
+      }
+
+    });
+
+    ouvir("copiar", "click", copiar);
+
+    ouvir("imprimir", "click", () => {
+
+      if (mensagemAtual) {
+
+        window.print();
+
+      }
+
+    });
+
+    ouvir("enviar", "click", () => {
+
+      $("feedback").textContent =
+
+        "Confirme o envio dentro do WhatsApp.";
+
+    });
+
+    // 29 - EVENTOS DO ASSISTENTE
+
+    ouvir("assistenteForm", "submit", e => {
+
+      e.preventDefault();
+
+      recomendar(valor("pergunta"));
+
+    });
+
+    document
+      .querySelectorAll("[data-pergunta]")
+      .forEach(b => {
+
+        b.addEventListener("click", () => {
+
+          $("pergunta").value = b.dataset.pergunta;
+
+          recomendar(b.dataset.pergunta);
+
+        });
+
+      });
+
+    // 30 - PRIVACIDADE E LIMPEZA DE DADOS
+
+    ouvir("limparDados", "click", () => {
+
+      if (
+        !confirm("Limpar carrinho e tema deste navegador?")
+      ) {
+
+        return;
+
+      }
+
+      try {
+
+        localStorage.removeItem(CONFIG.storage);
+
+        localStorage.removeItem(CONFIG.tema);
+
+      } catch (e) {}
+
+      location.reload();
+
+    });
+
+    // 31 - ACESSIBILIDADE POR TECLADO
+
+    document.addEventListener("keydown", e => {
+
+      if (e.key === "Escape") {
+
+        if (!$("modal").hidden) {
+
+          fecharModal();
+
+        }
+
+        menu(false);
+
+      }
+
+      if (e.key === "Tab" && !$("modal").hidden) {
+
+        const f = [
+
+          ...$("modal").querySelectorAll(
+            "button:not(:disabled),a[href],input"
+          )
+
+        ].filter(x => !x.closest("[hidden]"));
+
+        if (!f.length) {
+
+          return;
+
+        }
+
+        if (
+          e.shiftKey &&
+          document.activeElement === f[0]
+        ) {
+
+          e.preventDefault();
+
+          f[f.length - 1].focus();
+
+        } else if (
+          !e.shiftKey &&
+          document.activeElement === f[f.length - 1]
+        ) {
+
+          e.preventDefault();
+
+          f[0].focus();
+
+        }
+
+      }
+
+    });
 
     console.info(
-      "AC TECH 4.3 PRO inicializada com sucesso."
+      "AC TECH 5.0.1 inicializada com sucesso."
     );
+
   }
 
-  // AGUARDAR O HTML ESTAR PRONTO
+  // 32 - CARREGAMENTO SEGURO
 
   if (document.readyState === "loading") {
 
     document.addEventListener(
+
       "DOMContentLoaded",
-      iniciarSistema,
+
+      iniciar,
+
       { once: true }
+
     );
 
   } else {
 
-    iniciarSistema();
+    iniciar();
+
   }
 
 })();
 
 /* ==========================================
-   AC TECH 4.3 PRO
-   FIM DO CODIGO OFICIAL
+   AC TECH 5.0.1 - PROFESSIONAL EDITION
+   FIM DO CÓDIGO OFICIAL JAVASCRIPT
 ========================================== */
