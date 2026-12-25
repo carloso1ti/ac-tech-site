@@ -1,43 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
-  <!-- CONFIGURAÇÕES GERAIS -->
-
   <meta charset="UTF-8">
-
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-
-  <meta name="description"
-        content="AC TECH - Manutenção, computadores, redes e suporte técnico em Natal/RN.">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AC TECH | Manutenção de computadores e redes em Natal/RN</title>
+  <meta name="description" content="Assistência técnica residencial em Natal/RN. Manutenção, notebooks, redes e Wi-Fi. Monte seu orçamento online.">
   <meta name="theme-color" content="#080f1c">
-
-  <title>AC TECH | Redes, Manutenção e Tecnologia</title>
-
-  <!-- SEO -->
-
-  <link rel="canonical"
-        href="https://carloso1ti.github.io/ac-tech-site/">
-
-  <meta name="robots" content="index,follow">
-
+  <link rel="canonical" href="https://carloso1ti.github.io/ac-tech-site/">
   <meta property="og:type" content="website">
-
   <meta property="og:locale" content="pt_BR">
-
-  <meta property="og:title"
-        content="AC TECH | Assistência técnica residencial em Natal/RN">
-
-  <meta property="og:description"
-        content="Monte seu orçamento de manutenção de computadores, redes e Wi-Fi.">
-
-  <meta property="og:url"
-        content="https://carloso1ti.github.io/ac-tech-site/">
-
-  <!-- DADOS ESTRUTURADOS -->
+  <meta property="og:title" content="AC TECH | Assistência técnica em Natal/RN">
+  <meta property="og:description" content="Monte seu orçamento de manutenção, redes e Wi-Fi.">
+  <meta property="og:url" content="https://carloso1ti.github.io/ac-tech-site/">
 
   <script type="application/ld+json">
   {
@@ -50,356 +24,236 @@
       "@type": "City",
       "name": "Natal, RN"
     },
-    "sameAs": [
-      "https://www.instagram.com/ac_tech.info/"
-    ],
-    "description": "Manutenção de computadores, redes e suporte técnico residencial."
+    "sameAs": ["https://www.instagram.com/ac_tech.info/"]
   }
   </script>
 
-  <!-- CARREGAMENTO DOS ARQUIVOS -->
-
-  <link rel="stylesheet" href="./style.css?v=501">
-
-  <script src="./script.js?v=501" defer></script>
-
+  <link rel="stylesheet" href="./style.css?v=520">
+  <script src="./script.js?v=520" defer></script>
 </head>
 
 <body class="dark">
 
-<a href="#servicos" class="skip-link">
-  Ir para o catálogo
-</a>
+<a href="#servicos" class="skip-link">Ir para o catálogo</a>
 
-<!-- =====================================
-     01 - CABEÇALHO
-====================================== -->
+<!-- CABEÇALHO -->
 
 <header class="header">
-
   <div class="container navigation">
 
     <a href="#inicio" class="brand">
-
       <span class="logo">AC</span>
-
       <span>
-
         <strong>AC TECH</strong>
-
-        <small>
-          Redes • Manutenção • Tecnologia
-        </small>
-
+        <small>Redes • Manutenção • Tecnologia</small>
       </span>
-
     </a>
 
     <nav id="menu">
-
       <a href="#inicio">Início</a>
-
       <a href="#servicos">Serviços</a>
-
       <a href="#pacotes">Pacotes</a>
-
       <a href="#assistente">Assistente</a>
-
       <a href="#orcamento">Orçamento</a>
-
-      <a href="#cliente">Minhas solicitações</a>
-
+      <a href="#faq">Dúvidas</a>
     </nav>
 
     <div class="nav-actions">
+      <button id="tema" class="icon-button" type="button"
+        aria-label="Alternar tema">☀</button>
 
-      <button
-        id="tema"
-        class="icon-button"
-        type="button"
-        aria-label="Alternar tema">
-
-        ☀
-
-      </button>
-
-      <button
-        id="menuBtn"
-        class="icon-button menu-button"
-        type="button"
-        aria-controls="menu"
-        aria-expanded="false"
-        aria-label="Abrir menu">
-
-        ☰
-
-      </button>
-
+      <button id="menuBtn" class="icon-button menu-button"
+        type="button" aria-controls="menu"
+        aria-expanded="false" aria-label="Abrir menu">☰</button>
     </div>
 
   </div>
-
 </header>
-
-<!-- CONTEÚDO PRINCIPAL -->
 
 <main>
 
-<!-- =====================================
-     02 - PÁGINA INICIAL
-====================================== -->
+<!-- PÁGINA INICIAL -->
 
 <section class="hero" id="inicio">
-
   <div class="container hero-grid">
 
     <div>
-
       <span class="eyebrow">
-
         SUPORTE TÉCNICO RESIDENCIAL · NATAL/RN
-
       </span>
 
-      <h1>
-
-        Seu computador e sua rede,
-
+      <h1>Seu computador e sua rede,
         <span>em boas mãos.</span>
-
       </h1>
 
       <p>
-
-        Manutenção de computadores, redes, Wi-Fi e
-        suporte técnico. Escolha seus serviços e monte
-        seu orçamento online.
-
+        Manutenção de computadores, redes, Wi-Fi e suporte
+        técnico. Escolha seus serviços e monte seu orçamento online.
       </p>
 
       <div class="actions">
-
-        <a href="#servicos" class="btn">
-
-          Montar orçamento →
-
-        </a>
-
-        <a
-          href="https://www.instagram.com/ac_tech.info/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="outline">
-
-          Instagram
-
-        </a>
-
+        <a href="#servicos" class="btn">Montar orçamento →</a>
+        <a href="https://wa.me/5584994192821"
+          target="_blank" rel="noopener noreferrer"
+          class="outline">WhatsApp</a>
       </div>
 
       <div class="hero-checks">
-
         <span>✓ Preços transparentes</span>
-
         <span>✓ Atendimento residencial</span>
-
         <span>✓ Mediante agendamento</span>
-
       </div>
-
     </div>
-
-    <!-- ILUSTRAÇÃO TECNOLÓGICA -->
 
     <div class="hero-visual">
 
       <div class="visual-header">
-
         <span>AC TECH</span>
-
         <span>NATAL/RN</span>
-
       </div>
 
-      <svg
-        viewBox="0 0 440 280"
-        class="technology-art"
-        fill="none"
-        aria-hidden="true">
+      <svg viewBox="0 0 440 280" class="technology-art"
+        fill="none" aria-hidden="true">
 
         <defs>
-
           <linearGradient id="screen" x2="1" y2="1">
-
             <stop stop-color="#2563eb"/>
-
             <stop offset="1" stop-color="#091629"/>
-
           </linearGradient>
-
         </defs>
 
         <g stroke="#60a5fa" stroke-opacity=".35">
-
-          <path d="M15 35H75L110 70M425 35H365L330 70"/>
-
-          <path d="M15 240H75L110 205M425 240H365L330 205"/>
-
+          <path d="M15 35H75L110 70M425 35H365L330 70
+                   M15 240H75L110 205M425 240H365L330 205"/>
           <circle cx="220" cy="130" r="120"/>
-
         </g>
 
-        <rect
-          x="85"
-          y="45"
-          width="270"
-          height="170"
-          rx="13"
-          fill="#0a1528"
-          stroke="#93c5fd"
+        <rect x="85" y="45" width="270" height="170"
+          rx="13" fill="#0a1528" stroke="#93c5fd"
           stroke-width="2"/>
 
-        <rect
-          x="97"
-          y="57"
-          width="246"
-          height="146"
-          rx="6"
-          fill="url(#screen)"/>
+        <rect x="97" y="57" width="246" height="146"
+          rx="6" fill="url(#screen)"/>
 
-        <path
-          d="M62 215H378L400 235H40Z"
-          fill="#6483ab"/>
+        <path d="M62 215H378L400 235H40Z" fill="#6483ab"/>
 
-        <path
-          d="M158 109Q220 57 282 109
-             M178 130Q220 95 262 130
-             M199 150Q220 133 241 150"
-          stroke="#bae6fd"
-          stroke-width="8"
+        <path d="M158 109Q220 57 282 109
+                 M178 130Q220 95 262 130
+                 M199 150Q220 133 241 150"
+          stroke="#bae6fd" stroke-width="8"
           stroke-linecap="round"/>
 
-        <circle
-          cx="220"
-          cy="171"
-          r="6"
-          fill="#bae6fd"/>
+        <circle cx="220" cy="171" r="6" fill="#bae6fd"/>
 
       </svg>
 
       <div class="visual-footer">
-
         <div>
-
           <strong>Conecte. Cuide. Evolua.</strong>
-
-          <small>
-            Computadores • Redes • Wi-Fi
-          </small>
-
+          <small>Computadores • Redes • Wi-Fi</small>
         </div>
-
         <span class="logo">AC</span>
-
       </div>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- =====================================
-     03 - DIFERENCIAIS
-====================================== -->
+<!-- DIFERENCIAIS -->
 
 <section class="benefits">
-
   <div class="container benefits-grid">
 
     <article>
-
       <strong>23 soluções</strong>
-
       <small>Serviços e pacotes</small>
-
     </article>
 
     <article>
-
       <strong>Orçamento online</strong>
-
       <small>Valores transparentes</small>
-
     </article>
 
     <article>
-
       <strong>Natal/RN</strong>
-
       <small>Atendimento residencial</small>
-
     </article>
 
   </div>
-
 </section>
 
-<!-- =====================================
-     04 - CATÁLOGO DIGITAL
-====================================== -->
+<!-- CATÁLOGO INTELIGENTE -->
 
 <section id="servicos" class="section container">
 
   <h2>Escolha seus serviços</h2>
 
   <p class="muted">
-
-    Valores de mão de obra. Mínimo de R$ 50,00
-    por atendimento. Peças não inclusas.
-
+    Mão de obra mínima de R$ 50,00 por atendimento.
+    Peças não inclusas.
   </p>
+
+  <div class="service-shortcuts">
+
+    <button class="shortcut" type="button"
+      data-atalho="Manutenção">
+      <span class="shortcut-icon">⚙</span>
+      <span>
+        <strong>Computador lento</strong>
+        <small>Diagnóstico e manutenção</small>
+      </span>
+    </button>
+
+    <button class="shortcut" type="button"
+      data-atalho="Redes">
+      <span class="shortcut-icon">⌁</span>
+      <span>
+        <strong>Problemas com Wi-Fi</strong>
+        <small>Redes e conectividade</small>
+      </span>
+    </button>
+
+    <button class="shortcut" type="button"
+      data-atalho="Hardware">
+      <span class="shortcut-icon">▣</span>
+      <span>
+        <strong>Melhorar desempenho</strong>
+        <small>SSD, RAM e componentes</small>
+      </span>
+    </button>
+
+  </div>
 
   <div class="filters">
 
-    <label for="busca">
+    <label for="busca">Pesquisar serviço</label>
 
-      Pesquisar serviço
-
-    </label>
-
-    <input
-      id="busca"
-      type="search"
+    <input id="busca" type="search"
       placeholder="Ex.: Wi-Fi, notebook, formatação">
 
-    <div class="sort-field">
+    <div class="catalog-controls">
 
-      <label for="ordenar">
-
-        Ordenar por
-
+      <label>Ordenar por
+        <select id="ordenar">
+          <option value="padrao">Categoria original</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="nome">Nome</option>
+        </select>
       </label>
 
-      <select id="ordenar">
+      <label>Preço por item
+        <select id="precoMax">
+          <option value="">Qualquer valor</option>
+          <option value="50">Até R$ 50</option>
+          <option value="100">Até R$ 100</option>
+          <option value="150">Até R$ 150</option>
+        </select>
+      </label>
 
-        <option value="padrao">
-          Categoria original
-        </option>
-
-        <option value="menor">
-          Menor preço
-        </option>
-
-        <option value="maior">
-          Maior preço
-        </option>
-
-        <option value="nome">
-          Nome
-        </option>
-
-      </select>
+      <button id="limparFiltros" class="outline" type="button">
+        Limpar filtros
+      </button>
 
     </div>
 
@@ -407,311 +261,173 @@
 
   </div>
 
-  <p
-    id="resultadoBusca"
-    class="muted"
-    aria-live="polite">
-
-  </p>
+  <p id="resultadoBusca" class="muted" aria-live="polite"></p>
 
   <div id="catalogo" class="cards"></div>
 
-  <noscript>
-
-    Ative o JavaScript do navegador para utilizar
-    o catálogo e o sistema de orçamento.
-
-  </noscript>
-
-</section>
-
-<!-- =====================================
-     05 - PACOTES DE SERVIÇOS
-====================================== -->
-
-<section id="pacotes" class="section alternate">
-
-  <div class="container">
-
-    <span class="eyebrow">
-
-      SOLUÇÕES COMBINADAS
-
-    </span>
-
-    <h2>Pacotes de serviços</h2>
-
-    <p class="muted">
-
-      Compare os valores antes de contratar.
-
-    </p>
-
-    <div id="listaPacotes" class="packages"></div>
-
+  <div class="center">
+    <button id="mostrarMais" class="outline" type="button" hidden>
+      Mostrar mais serviços
+    </button>
   </div>
 
+  <noscript>Ative o JavaScript para utilizar o catálogo.</noscript>
+
 </section>
 
-<!-- =====================================
-     06 - COMO FUNCIONA
-====================================== -->
+<!-- PACOTES -->
+
+<section id="pacotes" class="section alternate">
+  <div class="container">
+    <h2>Pacotes de serviços</h2>
+    <p class="muted">Compare os valores antes de contratar.</p>
+    <div id="listaPacotes" class="packages"></div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
 
 <section class="section container">
-
-  <span class="eyebrow">
-
-    ATENDIMENTO SIMPLIFICADO
-
-  </span>
 
   <h2>Como funciona?</h2>
 
   <div class="steps">
 
     <article>
-
       <span>01</span>
-
       <h3>Escolha</h3>
-
       <p>Selecione os serviços.</p>
-
     </article>
 
     <article>
-
       <span>02</span>
-
       <h3>Simule</h3>
-
       <p>Confira o orçamento.</p>
-
     </article>
 
     <article>
-
       <span>03</span>
-
       <h3>Solicite</h3>
-
       <p>Envie pelo WhatsApp.</p>
-
     </article>
 
     <article>
-
       <span>04</span>
-
       <h3>Agende</h3>
-
       <p>Confirme com a AC TECH.</p>
-
     </article>
 
   </div>
-
 </section>
 
-<!-- =====================================
-     07 - ÁREAS DE ATUAÇÃO
-====================================== -->
+<!-- ÁREAS DE ATUAÇÃO -->
 
 <section id="portfolio" class="section alternate">
-
   <div class="container">
 
-    <span class="eyebrow">
-
-      ÁREAS DE ATUAÇÃO
-
-    </span>
-
-    <h2>Conheça nossas áreas de atuação</h2>
+    <h2>Áreas de atuação</h2>
 
     <div class="portfolio-grid">
 
       <article class="portfolio-card">
-
-        <div class="portfolio-art portfolio-pc">
-
-          <span>Computadores</span>
-
-        </div>
-
+        <div class="portfolio-art">PC</div>
         <div class="portfolio-info">
-
           <h3>Computadores</h3>
-
           <p>Manutenção e diagnóstico.</p>
-
         </div>
-
       </article>
 
       <article class="portfolio-card">
-
-        <div class="portfolio-art portfolio-net">
-
-          <span>Infraestrutura</span>
-
-        </div>
-
+        <div class="portfolio-art">NET</div>
         <div class="portfolio-info">
-
           <h3>Redes cabeadas</h3>
-
           <p>Infraestrutura e cabeamento.</p>
-
         </div>
-
       </article>
 
       <article class="portfolio-card">
-
-        <div class="portfolio-art portfolio-wifi">
-
-          <span>Conectividade</span>
-
-        </div>
-
+        <div class="portfolio-art">Wi-Fi</div>
         <div class="portfolio-info">
-
           <h3>Conectividade</h3>
-
           <p>Roteadores e pontos de acesso.</p>
-
         </div>
-
       </article>
 
     </div>
 
     <div class="center">
-
-      <a
-        class="btn"
+      <a class="btn"
         href="https://www.instagram.com/ac_tech.info/"
-        target="_blank"
-        rel="noopener noreferrer">
-
+        target="_blank" rel="noopener noreferrer">
         Acompanhar no Instagram
-
       </a>
-
     </div>
 
   </div>
-
 </section>
 
-<!-- =====================================
-     08 - AC TECH IA
-====================================== -->
+<!-- AC TECH IA -->
 
 <section id="assistente" class="section container">
 
   <div class="assistant-panel">
 
     <div>
-
       <h2>AC TECH IA</h2>
 
       <p class="muted">
-
         Assistente de recomendações por regras.
-        Descreva o problema ou escolha uma opção.
         Não informe senhas ou dados pessoais.
-
       </p>
 
       <div class="quick-actions">
 
-        <button
-          class="outline"
-          type="button"
+        <button class="outline" type="button"
           data-pergunta="Computador lento">
-
           Computador lento
-
         </button>
 
-        <button
-          class="outline"
-          type="button"
+        <button class="outline" type="button"
           data-pergunta="Wi-Fi fraco">
-
           Wi-Fi fraco
-
         </button>
 
-        <button
-          class="outline"
-          type="button"
+        <button class="outline" type="button"
           data-pergunta="Impressora não funciona">
-
           Impressora
-
         </button>
 
       </div>
-
     </div>
 
     <div>
-
       <form id="assistenteForm">
 
-        <label for="pergunta">
-
-          Como podemos ajudar?
-
-        </label>
+        <label for="pergunta">Como podemos ajudar?</label>
 
         <div class="inline-fields">
 
-          <input
-            id="pergunta"
-            maxlength="250"
-            required
+          <input id="pergunta" maxlength="250" required
             placeholder="Ex.: meu notebook está lento">
 
-          <button class="btn" type="submit">
-
-            Consultar
-
-          </button>
+          <button class="btn" type="submit">Consultar</button>
 
         </div>
-
       </form>
 
-      <div
-        id="respostaIA"
-        class="assistant-answer"
+      <div id="respostaIA" class="assistant-answer"
         aria-live="polite">
-
         Escolha uma opção para começar.
-
       </div>
 
     </div>
 
   </div>
-
 </section>
 
-<!-- =====================================
-     09 - CENTRAL DE ORÇAMENTO
-====================================== -->
+<!-- CENTRAL DE ORÇAMENTO -->
 
 <section id="orcamento" class="section container">
-
-  <span class="eyebrow">
-
-    CENTRAL DE ATENDIMENTO
-
-  </span>
 
   <h2>Seu orçamento</h2>
 
@@ -719,326 +435,144 @@
 
     <div class="budget-main">
 
-      <!-- CARRINHO -->
-
       <article class="panel">
 
         <div class="panel-heading">
 
-          <h3>01 · Serviços selecionados</h3>
+          <h3>Serviços selecionados</h3>
 
-          <button
-            id="limpar"
-            class="outline"
-            type="button">
-
+          <button id="limpar" class="outline" type="button">
             Limpar
-
           </button>
 
         </div>
 
         <div id="carrinho"></div>
 
+        <div class="cart-actions">
+
+          <button id="compartilharSelecao" class="outline"
+            type="button" disabled>
+            Copiar link dos serviços
+          </button>
+
+          <small class="muted">
+            Compartilha apenas serviços e quantidades,
+            sem dados pessoais.
+          </small>
+
+        </div>
+
         <a class="text-link" href="#servicos">
-
           + Adicionar mais serviços
-
         </a>
 
       </article>
 
-      <!-- FORMULÁRIO DE ATENDIMENTO -->
-
       <form id="formulario" class="panel">
 
-        <h3>02 · Dados do atendimento</h3>
+        <h3>Dados do atendimento</h3>
 
         <div class="fields">
 
-          <label>
-
-            Nome completo *
-
-            <input
-              id="nome"
-              required
-              maxlength="100"
+          <label>Nome completo *
+            <input id="nome" required maxlength="100"
               autocomplete="name">
-
           </label>
 
-          <label>
-
-            WhatsApp *
-
-            <input
-              id="telefone"
-              type="tel"
-              required
-              maxlength="15"
-              autocomplete="tel-national"
+          <label>WhatsApp *
+            <input id="telefone" type="tel" required
+              maxlength="15" autocomplete="tel-national"
               placeholder="(84) 99999-9999">
-
           </label>
 
-          <label>
-
-            Cidade *
-
-            <input
-              id="cidade"
-              value="Natal"
-              required
-              maxlength="80">
-
+          <label>Cidade *
+            <input id="cidade" value="Natal" required maxlength="80">
           </label>
 
-          <label>
-
-            Bairro (opcional)
-
-            <input
-              id="bairro"
-              maxlength="80">
-
+          <label>Bairro (opcional)
+            <input id="bairro" maxlength="80">
           </label>
 
-          <label>
-
-            Tipo de atendimento
-
+          <label>Tipo de atendimento
             <select id="tipo">
-
-              <option value="presencial">
-                Presencial
-              </option>
-
-              <option value="remoto">
-                Remoto
-              </option>
-
+              <option value="presencial">Presencial</option>
+              <option value="remoto">Remoto</option>
             </select>
-
           </label>
 
-          <label id="campoKm">
-
-            Distância de ida (km) *
-
-            <input
-              id="km"
-              type="number"
-              min="0"
-              max="500"
-              step="0.1"
-              required
-              placeholder="Ex.: 5">
-
+          <label id="campoKm">Distância de ida (km)
+            <input id="km" type="number" min="0" max="500"
+              step="0.1" required placeholder="Ex.: 5">
           </label>
 
-          <!-- CONSULTA DE DISTÂNCIA -->
+          <label id="campoPendente" class="full consent">
+            <input id="distanciaPendente" type="checkbox">
+            <span>Não sei a distância — combinar o deslocamento depois.</span>
+          </label>
 
           <div class="full muted">
-
-            Não sabe a distância?
-
-            <a
-              class="text-link"
+            Combine o ponto de saída com a AC TECH ou
+            <a class="text-link"
               href="https://www.google.com/maps/dir/"
-              target="_blank"
-              rel="noopener noreferrer">
-
-              Consultar rota no Google Maps ↗
-
-            </a>.
-
-            Combine o ponto de saída com a AC TECH
-            antes de calcular.
-
+              target="_blank" rel="noopener noreferrer">
+              consulte a rota no Google Maps.
+            </a>
           </div>
 
-          <!-- HORÁRIOS NO MODO SERVIDOR -->
-
-          <label id="horariosArea" class="full" hidden>
-
-            Horários oferecidos pela AC TECH (opcional)
-
-            <select id="slot">
-
-              <option value="">
-
-                Informar apenas minha preferência
-
-              </option>
-
-            </select>
-
-            <small class="muted">
-
-              Horários sujeitos à aprovação do responsável.
-
-            </small>
-
-          </label>
-
-          <label>
-
-            Data de preferência
-
+          <label>Data de preferência
             <input id="data" type="date">
-
           </label>
 
-          <label>
-
-            Horário
-
+          <label>Horário
             <select id="horario">
-
               <option>A combinar</option>
-
               <option>Manhã</option>
-
               <option>Tarde</option>
-
               <option>Noite</option>
-
               <option>Final de semana</option>
-
             </select>
-
           </label>
 
-          <label class="full">
-
-            Forma de pagamento preferida
-
+          <label class="full">Pagamento preferido
             <select id="pagamento">
-
               <option>A combinar</option>
-
               <option>Pix</option>
-
               <option>Dinheiro</option>
-
               <option>Cartão - sob consulta</option>
-
             </select>
-
           </label>
 
-          <label class="full">
-
-            Descrição do serviço (opcional)
-
-            <textarea
-              id="descricao"
-              rows="3"
+          <label class="full">Descrição (opcional)
+            <textarea id="descricao" rows="4"
               maxlength="1000"
-              placeholder="Descreva sua necessidade. Não informe senhas."></textarea>
-
-            <small id="contador">
-
-              0 / 1000 caracteres
-
-            </small>
-
+              placeholder="Descreva o problema. Não informe senhas."></textarea>
+            <small id="contador">0 / 1000 caracteres</small>
           </label>
 
         </div>
-
-        <!-- CUPONS: MODO SERVIDOR -->
-
-        <div
-          id="cupomArea"
-          class="coupon-area"
-          hidden>
-
-          <label for="cupom">
-
-            Cupom promocional (opcional)
-
-          </label>
-
-          <div class="inline-fields">
-
-            <input
-              id="cupom"
-              maxlength="24"
-              autocomplete="off"
-              placeholder="Código">
-
-            <button
-              id="aplicarCupom"
-              type="button"
-              class="outline">
-
-              Aplicar
-
-            </button>
-
-          </div>
-
-          <p id="cupomStatus" role="status"></p>
-
-        </div>
-
-        <!-- REGRAS COMERCIAIS -->
 
         <div class="notice">
-
           <strong>Regras comerciais</strong>
-
           <p>
-
             Mínimo de R$ 50,00 de mão de obra.
-
-            Deslocamento de R$ 3,00 por km percorrido,
+            Deslocamento de R$ 3,00 por km,
             considerando ida e volta.
-
           </p>
-
-          <p>
-
-            Informe a distância a partir do ponto de saída
-            combinado com a AC TECH.
-
-          </p>
-
         </div>
 
-        <!-- CONSENTIMENTO -->
-
         <label class="consent">
-
-          <input
-            id="consentimento"
-            type="checkbox"
-            required>
-
+          <input id="consentimento" type="checkbox" required>
           <span>
-
-            Concordo com o uso dos dados para preparar
-            minha solicitação de atendimento.
-
-            O envio pelo WhatsApp acontece apenas
-            quando eu confirmar.
-
-            <a class="text-link" href="#privacidade">
-
-              Privacidade
-
-            </a>.
-
+            Concordo com o uso dos dados para preparar minha
+            solicitação. O envio pelo WhatsApp só ocorre quando
+            eu confirmar.
+            <a class="text-link" href="#privacidade">Privacidade</a>.
           </span>
-
         </label>
 
         <button type="submit" class="btn wide">
-
           Conferir orçamento →
-
         </button>
 
         <p id="erro" role="alert"></p>
@@ -1047,337 +581,142 @@
 
     </div>
 
-    <!-- RESUMO FINANCEIRO -->
-
     <aside class="panel summary">
-
-      <span class="eyebrow">
-
-        RESUMO FINANCEIRO
-
-      </span>
 
       <h3>Valor estimado</h3>
 
       <div id="resumo" aria-live="polite"></div>
 
       <p class="muted">
-
         Peças e materiais não inclusos.
-
         Valores sujeitos à confirmação.
-
       </p>
 
-      <a href="#formulario" class="btn wide">
-
-        Preencher dados
-
-      </a>
+      <a href="#formulario" class="btn wide">Preencher dados</a>
 
     </aside>
 
   </div>
-
 </section>
 
-<!-- =====================================
-     10 - CENTRAL DO CLIENTE
-====================================== -->
+<!-- ACOMPANHAMENTO -->
 
 <section id="cliente" class="section alternate">
-
   <div class="container">
 
     <h2>Minhas solicitações</h2>
 
-    <p id="portalInfo" class="muted">
-
-      Acompanhe seus pedidos, consulte informações
-      sobre seus serviços e confirme seu
-      agendamento pelo WhatsApp.
-
+    <p class="muted">
+      Informe o protocolo do orçamento pelo WhatsApp
+      para consultar ou confirmar seu atendimento.
     </p>
 
-    <div id="portalArea"
-         class="panel portal-panel"
-         hidden>
-
-      <form id="consultaForm">
-
-        <label for="codigoConsulta">
-
-          Código privado da solicitação
-
-        </label>
-
-        <div class="inline-fields">
-
-          <input
-            id="codigoConsulta"
-            maxlength="100"
-            required
-            autocomplete="off"
-            placeholder="Cole o código recebido">
-
-          <button class="btn">
-
-            Consultar
-
-          </button>
-
-        </div>
-
-      </form>
-
-      <div id="consultaResultado"
-           aria-live="polite">
-      </div>
-
-    </div>
-
-    <a
-      class="outline"
-      href="https://wa.me/5584994192821"
-      target="_blank"
-      rel="noopener noreferrer">
-
+    <a class="outline" href="https://wa.me/5584994192821"
+      target="_blank" rel="noopener noreferrer">
       Falar com a AC TECH
+    </a>
 
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+
+<section class="section container">
+
+  <h2>Experiência dos clientes</h2>
+
+  <div class="review-box">
+
+    <span class="review-symbol">★</span>
+
+    <h3>Sua opinião é importante.</h3>
+
+    <p>Envie uma avaliação sobre seu atendimento.</p>
+
+    <a class="outline"
+      href="https://wa.me/5584994192821?text=Gostaria%20de%20avaliar%20meu%20atendimento."
+      target="_blank" rel="noopener noreferrer">
+      Enviar avaliação
     </a>
 
   </div>
 
 </section>
 
-<!-- =====================================
-     11 - AVALIAÇÃO DOS CLIENTES
-====================================== -->
+<!-- PERGUNTAS FREQUENTES -->
 
-<section class="section alternate">
-
+<section id="faq" class="section alternate">
   <div class="container">
 
-    <h2>Experiência dos clientes</h2>
+    <h2>Perguntas frequentes</h2>
 
-    <div class="review-box">
+    <details>
+      <summary>Como funciona o deslocamento?</summary>
+      <p>A distância de ida é multiplicada por dois e por R$ 3,00.</p>
+    </details>
 
-      <span class="review-symbol">★</span>
+    <details>
+      <summary>Existe valor mínimo?</summary>
+      <p>Sim, R$ 50,00 de mão de obra por atendimento.</p>
+    </details>
 
-      <h3>Sua opinião é importante.</h3>
+    <details>
+      <summary>As peças estão inclusas?</summary>
+      <p>Não. Peças e materiais são orçados separadamente.</p>
+    </details>
 
-      <p class="muted">
+    <details>
+      <summary>O orçamento confirma meu atendimento?</summary>
+      <p>Não. A AC TECH confirmará preço, data e disponibilidade.</p>
+    </details>
 
-        Envie uma avaliação sobre seu atendimento.
-
-      </p>
-
-      <a
-        class="outline"
-        href="https://wa.me/5584994192821?text=Gostaria%20de%20avaliar%20meu%20atendimento."
-        target="_blank"
-        rel="noopener noreferrer">
-
-        Enviar avaliação
-
-      </a>
-
-    </div>
+    <details>
+      <summary>O atendimento remoto tem deslocamento?</summary>
+      <p>Não. Suporte remoto não possui taxa de deslocamento.</p>
+    </details>
 
   </div>
-
 </section>
 
-<!-- =====================================
-     12 - CENTRAL DE AJUDA
-====================================== -->
-
-<section id="faq" class="section container">
-
-  <span class="eyebrow">
-
-    CENTRAL DE AJUDA
-
-  </span>
-
-  <h2>Perguntas frequentes</h2>
-
-  <details>
-
-    <summary>
-
-      Como funciona o deslocamento?
-
-    </summary>
-
-    <p>
-
-      A distância de ida é multiplicada por dois
-      e por R$ 3,00.
-
-    </p>
-
-  </details>
-
-  <details>
-
-    <summary>
-
-      Existe valor mínimo?
-
-    </summary>
-
-    <p>
-
-      Sim. R$ 50,00 de mão de obra por atendimento.
-
-    </p>
-
-  </details>
-
-  <details>
-
-    <summary>
-
-      As peças estão inclusas?
-
-    </summary>
-
-    <p>
-
-      Não. Peças e materiais serão
-      orçados separadamente.
-
-    </p>
-
-  </details>
-
-  <details>
-
-    <summary>
-
-      O orçamento confirma meu atendimento?
-
-    </summary>
-
-    <p>
-
-      Não. A AC TECH confirmará o preço,
-      data e disponibilidade.
-
-    </p>
-
-  </details>
-
-  <details>
-
-    <summary>
-
-      O atendimento remoto possui deslocamento?
-
-    </summary>
-
-    <p>
-
-      Não. O suporte remoto não possui
-      taxa de deslocamento.
-
-    </p>
-
-  </details>
-
-</section>
-
-<!-- =====================================
-     13 - PRIVACIDADE
-====================================== -->
+<!-- PRIVACIDADE -->
 
 <section id="privacidade" class="section container">
 
   <h2>Privacidade e atendimento</h2>
 
   <details>
-
-    <summary>
-
-      Como meus dados são utilizados?
-
-    </summary>
-
+    <summary>Como meus dados são utilizados?</summary>
     <p>
-
-      O navegador guarda apenas o carrinho,
-      tipo de atendimento, distância e tema.
-
-      Nome e telefone são usados para elaborar
-      a solicitação de atendimento e encaminhados
-      ao WhatsApp somente por sua ação.
-
-      Não informe senhas, documentos, dados bancários
-      ou informações sensíveis na descrição.
-
-      Solicite correção ou exclusão de informações
-      enviadas à AC TECH pelo WhatsApp.
-
+      O navegador guarda o carrinho, tipo de atendimento,
+      distância e tema. Nome e telefone só são encaminhados
+      ao WhatsApp quando você enviar a solicitação.
+      Não informe dados sensíveis.
     </p>
-
   </details>
 
   <details>
-
-    <summary>
-
-      Como limpar meus dados locais?
-
-    </summary>
-
+    <summary>Como limpar meus dados locais?</summary>
     <p>
-
-      O botão abaixo limpa as preferências
-      e o carrinho armazenados neste navegador
-      e recarrega o site.
-
-      Não exclui mensagens já enviadas.
-
+      O botão limpa o carrinho e as preferências deste navegador,
+      não as mensagens enviadas. Links compartilhados contêm
+      somente serviços e quantidades.
     </p>
-
-    <button
-      class="outline"
-      id="limparDados"
-      type="button">
-
+    <button class="outline" id="limparDados" type="button">
       Limpar dados locais
-
     </button>
-
   </details>
 
   <details>
-
-    <summary>
-
-      O orçamento e o agendamento são definitivos?
-
-    </summary>
-
+    <summary>Qual a validade do orçamento?</summary>
     <p>
-
-      Não. A estimativa é válida para conferência
-      por sete dias, sujeita à confirmação de valores,
-      disponibilidade, materiais e condições do local.
-
-      Data e período informados são preferências,
-      não reservas garantidas.
-
+      Sete dias para conferência, sujeito à confirmação de preços,
+      materiais e disponibilidade.
     </p>
-
   </details>
 
 </section>
 
-<!-- =====================================
-     14 - CONTATO
-====================================== -->
+<!-- CONTATO -->
 
 <section class="contact">
 
@@ -1385,34 +724,14 @@
 
     <h2>Tecnologia perto de você.</h2>
 
-    <p>
-
-      Solicite seu atendimento com a AC TECH.
-
-    </p>
+    <p>Solicite seu atendimento com a AC TECH.</p>
 
     <div class="actions center">
+      <a class="btn whatsapp" href="https://wa.me/5584994192821"
+        target="_blank" rel="noopener noreferrer">WhatsApp</a>
 
-      <a
-        class="btn whatsapp"
-        href="https://wa.me/5584994192821"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        WhatsApp
-
-      </a>
-
-      <a
-        class="outline"
-        href="https://www.instagram.com/ac_tech.info/"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        Instagram
-
-      </a>
-
+      <a class="outline" href="https://www.instagram.com/ac_tech.info/"
+        target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
 
   </div>
@@ -1421,341 +740,165 @@
 
 </main>
 
-<!-- =====================================
-     15 - RODAPÉ
-====================================== -->
+<!-- RODAPÉ -->
 
 <footer>
 
   <div class="container footer-grid">
 
     <div>
-
       <strong>AC TECH</strong>
-
       <p>Redes • Manutenção • Tecnologia</p>
-
       <p>Natal/RN</p>
-
-      <p>Atendimento residencial</p>
-
     </div>
 
     <div>
-
       <h3>Navegação</h3>
-
       <a href="#servicos">Serviços</a>
-
       <a href="#pacotes">Pacotes</a>
-
-      <a href="#assistente">AC TECH IA</a>
-
       <a href="#orcamento">Orçamento</a>
-
       <a href="#privacidade">Privacidade</a>
-
     </div>
 
     <div>
-
       <h3>Contato</h3>
-
-      <a
-        href="https://wa.me/5584994192821"
-        target="_blank"
-        rel="noopener noreferrer">
-
+      <a href="https://wa.me/5584994192821"
+        target="_blank" rel="noopener noreferrer">
         (84) 99419-2821
-
       </a>
-
-      <a
-        href="https://www.instagram.com/ac_tech.info/"
-        target="_blank"
-        rel="noopener noreferrer">
-
+      <a href="https://www.instagram.com/ac_tech.info/"
+        target="_blank" rel="noopener noreferrer">
         @ac_tech.info
-
       </a>
-
     </div>
 
   </div>
 
   <div class="copyright">
-
     © <span id="ano">2026</span> AC TECH.
-
     Todos os direitos reservados.
-
   </div>
 
 </footer>
 
-<!-- =====================================
-     16 - CARRINHO FLUTUANTE
-====================================== -->
+<!-- BOTÕES FLUTUANTES -->
 
-<a href="#orcamento" class="floating-cart">
+<a href="#orcamento" class="floating-cart" aria-label="Ver orçamento">
 
-  <span class="cart-icon">🛒</span>
+  <span>🛒</span>
 
   <span>
-
-    <small id="quantidadeFlutuante">
-
-      0 itens
-
-    </small>
-
-    <strong id="totalFlutuante">
-
-      R$ 0,00
-
-    </strong>
-
+    <small id="quantidadeFlutuante">0 itens</small>
+    <strong id="totalFlutuante">R$ 0,00</strong>
   </span>
 
   <span>→</span>
 
 </a>
 
-<!-- =====================================
-     17 - REDES SOCIAIS FLUTUANTES
-====================================== -->
-
 <div class="social-floating">
 
-  <a
-    href="#inicio"
-    aria-label="Voltar ao topo"
-    class="top-button">
+  <a href="#inicio" aria-label="Voltar ao topo" class="top-button">↑</a>
 
-    ↑
+  <a href="https://www.instagram.com/ac_tech.info/"
+    class="instagram" target="_blank" rel="noopener noreferrer"
+    aria-label="Instagram">IG</a>
 
-  </a>
-
-  <a
-    href="https://www.instagram.com/ac_tech.info/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Instagram"
-    class="instagram">
-
-    IG
-
-  </a>
-
-  <a
-    href="https://wa.me/5584994192821"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp"
-    class="whatsapp">
-
-    WA
-
-  </a>
+  <a href="https://wa.me/5584994192821"
+    target="_blank" rel="noopener noreferrer"
+    class="whatsapp" aria-label="WhatsApp">WA</a>
 
 </div>
 
-<!-- =====================================
-     18 - NOTIFICAÇÕES
-====================================== -->
+<div id="notificacao" class="toast" role="status" hidden></div>
 
-<div
-  id="notificacao"
-  class="toast"
-  role="status"
-  hidden>
-
-</div>
-
-<!-- =====================================
-     19 - PRÉVIA DO ORÇAMENTO
-====================================== -->
+<!-- PRÉVIA DO ORÇAMENTO -->
 
 <div id="modal" class="modal-backdrop" hidden>
 
-  <section
-    class="modal-box"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="tituloModal">
+  <section class="modal-box" role="dialog"
+    aria-modal="true" aria-labelledby="tituloModal">
 
     <div class="modal-header">
+      <h2 id="tituloModal">Conferir orçamento</h2>
+      <button id="fechar" class="icon-button"
+        type="button" aria-label="Fechar">✕</button>
+    </div>
 
-      <h2 id="tituloModal">
+    <pre id="previa"></pre>
 
-        Conferir orçamento
+    <div class="actions">
 
-      </h2>
+      <a id="enviar" class="btn whatsapp"
+        target="_blank" rel="noopener noreferrer">
+        Enviar pelo WhatsApp
+      </a>
 
-      <button
-        id="fechar"
-        class="icon-button"
-        type="button"
-        aria-label="Fechar">
+      <button id="copiar" class="outline" type="button">Copiar</button>
 
-        ✕
-
+      <button id="imprimir" class="outline" type="button">
+        Imprimir / PDF
       </button>
 
     </div>
 
-    <!-- TEXTO DO ORÇAMENTO -->
+    <div class="quote-download">
 
-    <pre id="previa"></pre>
-
-    <!-- BOTÕES DE AÇÃO -->
-
-    <div class="actions">
-
-      <a
-        id="enviar"
-        class="btn whatsapp"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        Enviar pelo WhatsApp
-
-      </a>
-
-      <button
-        id="registrar"
-        class="btn"
-        type="button"
-        hidden>
-
-        Registrar no portal
-
+      <button id="baixarTexto" class="outline" type="button">
+        Baixar orçamento em texto
       </button>
 
-      <button
-        id="copiar"
-        class="outline"
-        type="button">
-
-        Copiar
-
-      </button>
-
-      <button
-        id="imprimir"
-        class="outline"
-        type="button">
-
-        Imprimir / PDF
-
+      <button id="editarOrcamento" class="outline" type="button">
+        Editar orçamento
       </button>
 
     </div>
 
     <p id="feedback" role="status"></p>
 
-    <div id="codigoGerado" hidden>
-
-      <label for="codigoPrivado">
-
-        Código privado — guarde para acompanhar
-
-      </label>
-
-      <input id="codigoPrivado" readonly>
-
-      <button
-        id="copiarCodigo"
-        type="button"
-        class="outline">
-
-        Copiar código
-
-      </button>
-
-    </div>
-
   </section>
-
 </div>
 
-<!-- =====================================
-     20 - IMPRESSÃO PROFISSIONAL A4
-====================================== -->
+<!-- IMPRESSÃO A4 -->
 
 <div id="papel">
 
   <div class="print-header">
-
     <h1>AC TECH</h1>
-
     <p>Redes • Manutenção • Tecnologia</p>
-
     <p>Natal/RN | (84) 99419-2821</p>
-
   </div>
 
-  <div id="printDetalhes">
+  <h2>Orçamento estimado</h2>
 
-    <h2>Orçamento estimado</h2>
+  <p id="printProtocolo"></p>
 
-    <p id="printProtocolo"></p>
+  <div id="printCliente"></div>
 
-    <div id="printCliente"></div>
+  <table class="print-table">
+    <thead>
+      <tr>
+        <th>Serviço</th>
+        <th>Qtd.</th>
+        <th>Unitário</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody id="printItens"></tbody>
+  </table>
 
-    <!-- TABELA DE SERVIÇOS -->
+  <div id="printResumo"></div>
+  <div id="printDescricao"></div>
 
-    <table class="print-table">
-
-      <thead>
-
-        <tr>
-
-          <th>Serviço</th>
-
-          <th>Qtd.</th>
-
-          <th>Unitário</th>
-
-          <th>Subtotal</th>
-
-        </tr>
-
-      </thead>
-
-      <tbody id="printItens"></tbody>
-
-    </table>
-
-    <div id="printResumo"></div>
-
-    <div id="printDescricao"></div>
-
-    <p class="print-nota">
-
-      Peças e materiais não inclusos.
-
-      Valores, distância e disponibilidade
-      sujeitos à confirmação.
-
-      Validade da estimativa: 7 dias.
-
-      Esta solicitação não confirma atendimento.
-
-    </p>
-
-  </div>
+  <p class="print-nota">
+    Peças e materiais não inclusos. Valores e disponibilidade
+    sujeitos à confirmação. Validade: 7 dias.
+    O orçamento não confirma atendimento.
+  </p>
 
   <pre id="textoImpressao" hidden></pre>
 
 </div>
 
 </body>
-
 </html>
-
-<!-- =====================================
-     AC TECH 5.0.1
-     PROFESSIONAL EDITION
-     FIM DO CÓDIGO OFICIAL HTML
-====================================== -->
